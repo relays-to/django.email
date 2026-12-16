@@ -1,0 +1,22 @@
+{
+  "name": "django.email",
+  "short_name": "django.email",
+  "description": "The practical guide to sending email with Django.",
+  "start_url": "./",
+  "display": "minimal-ui",
+  "background_color": "#ffffff",
+  "theme_color": "#6200d1",
+  "icons": [
+    {
+      "src": "assets/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
