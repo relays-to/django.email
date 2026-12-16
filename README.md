@@ -1,27 +1,46 @@
 # django.email
 
-A static landing page and long-form guide for sending email with Django.
+A practical guide to sending and receiving email with Django.
 
-The site targets the domain `django.email` and runs on GitHub Pages, so its IP
-is separate from `relays.to`. The page links to `https://relays.to` from the
-guide, calls to action, and footer.
+The site uses a Django green palette, links to Django email packages, and keeps
+every code example on relay's SMTP endpoint or inbound webhooks. It targets the
+domain `django.email` and runs on GitHub Pages, so its IP is separate from
+`relays.to`.
 
 ## What is inside
 
-- `index.html`: the landing page and full guide. It is self-contained and needs no build step.
-- `404.html`: the custom not-found page.
-- `CNAME`: the GitHub Pages custom domain, set to `django.email`.
-- `.nojekyll`: tells GitHub Pages to serve files as-is.
-- `robots.txt` and `sitemap.xml`: basic search engine files.
-- `site.webmanifest`: web app metadata.
-- `assets/css/site.css`: layout, typography, theme tokens, and article styles.
-- `assets/css/basecoat.min.css`: vendored BasecoatUI component base.
-- `assets/js/site.js`: theme toggle, copy buttons, reading progress, and table of contents highlighting.
-- `assets/fonts/`: self-hosted Fira Sans, Fira Code, and Space Mono files with their OFL licenses.
-- `assets/img/`: favicon, app icon, relay mark, and the 1200x630 Open Graph image.
-- `THIRD_PARTY_NOTICES.md`: license notes for Basecoat and the fonts.
+- `index.html`: overview, quick start, and links to the three guides.
+- `sending.html`: Django 6.1 `MAILERS`, relay SMTP, message composition, HTML templates, queues, testing, deliverability, and troubleshooting.
+- `receiving.html`: relay MX setup, inbound endpoints, Standard Webhooks verification, message parsing, deduplication, replies, and testing.
+- `packages.html`: 20 Django email packages with links, MAILERS notes, and maintenance notes.
+- `404.html`: custom not-found page.
+- `CNAME`: GitHub Pages custom domain, set to `django.email`.
+- `.nojekyll`: serves files as-is on GitHub Pages.
+- `robots.txt` and `sitemap.xml`: search engine files for all four pages.
+- `site.webmanifest`: web app metadata with Django green theme color.
+- `assets/css/site.css`: Django green theme, docs layout, article styles, code blocks, and dark mode.
+- `assets/js/site.js`: theme toggle, copy buttons, reading progress, table of contents highlighting, and the header `Open in` menu for ChatGPT, Claude, and Cursor.
+- `assets/js/packages.js`: fetches latest releases from the PyPI JSON API and star counts from the GitHub REST API for the overview and package tables. Results are cached in `localStorage` for 6 hours.
+- `assets/fonts/`: self-hosted Fira Sans and Fira Code files with their OFL licenses.
+- `assets/img/`: Django green favicon, app icon, and 1200x630 Open Graph image.
+- `LICENSE`: Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0) for the original site content.
+- `THIRD_PARTY_NOTICES.md`: font license notes and trademark notice.
 
-The page loads no analytics, no cookies, and no third-party scripts.
+The site loads no analytics, no cookies, no Basecoat, and no third-party scripts. The overview and package pages fetch public package metadata from `pypi.org` and `api.github.com`. No user data is sent beyond those standard GET requests.
+
+## Content rules
+
+Keep these rules when editing:
+
+- Examples use relay for SMTP delivery and inbound webhooks.
+- Package links go to package source repositories. Do not add links to other email providers.
+- Do not label relay as a sponsor. The Impressum footer link points to https://codingjoe.dev/.
+- Use Django green for brand accents. Do not reuse relay's purple and teal landing page style.
+- Avoid em dashes and semicolons in prose. Keep headings specific and helpful.
+- Latest release versions and star counts come from APIs at runtime. Do not hardcode them into the HTML tables.
+- Package rows use `data-package` for the PyPI project name and `data-repo` for the GitHub `owner/repo` path. Keep those attributes in sync when adding or removing packages.
+- Keep package descriptions timeless. Do not write version numbers or claims about which Django version a package supports. Let the API-driven table and compatibility snapshot carry current status.
+- Technical terms SPF, DKIM, DMARC, MTA-STS, TLS-RPT, and ARC link to relay's know-how pages at `https://relays.to/know-how/<term>/`.
 
 ## Preview locally
 
@@ -31,27 +50,24 @@ Run a static file server from this folder:
 python3 -m http.server 8765
 ```
 
-Open `http://localhost:8765/`.
+Open `http://localhost:8765/`. The pages are static HTML, so you can edit them
+directly. Package compatibility notes were checked in December 2026. Latest
+release versions and GitHub star counts load from APIs at runtime.
 
 ## Publish to GitHub Pages
 
-Pick the owner first. Use the `relays-to` organization if the site should live
-with the relay brand. Use `codingjoe` if it should live under the personal
-account. The repository name can be `django.email` in both cases.
+The repository `relays-to/django.email` is private while the pull request is
+under review. GitHub Pages on the free plan requires a public repository. Make
+the repository public before you enable Pages, or use a plan that supports
+private Pages.
 
-GitHub Pages on the free plan requires a public repository. The repository can
-start private for review. Make it public before you enable Pages, or use a plan
-that supports private Pages.
-
-1. Create a repository named `django.email` under the chosen owner. It can be
-   private while the pull request is under review.
-2. Push the contents of this folder to the `main` branch.
-3. Make the repository public if your plan requires it for GitHub Pages.
-4. Open the repository settings, then **Pages**.
-5. Set **Source** to **Deploy from a branch**, branch `main`, folder `/ (root)`.
-6. Under **Custom domain**, enter `django.email` and click **Save**. The `CNAME`
-   file in this folder already contains `django.email`.
-7. Enable **Enforce HTTPS** after GitHub finishes issuing the certificate. This
+1. Merge the pull request into `main`.
+2. Make the repository public if your plan requires it for GitHub Pages.
+3. Open the repository settings, then **Pages**.
+4. Set **Source** to **Deploy from a branch**, branch `main`, folder `/ (root)`.
+5. Under **Custom domain**, enter `django.email` and click **Save**. The `CNAME`
+   file already contains `django.email`.
+6. Enable **Enforce HTTPS** after GitHub finishes issuing the certificate. This
    can take a few minutes, or up to 24 hours.
 
 ### DNS at Namecheap
@@ -89,7 +105,7 @@ Do not add a wildcard `*` record. GitHub recommends against wildcard DNS for
 Pages sites because of domain takeover risk.
 
 Do not add MX records for `django.email` unless you plan to receive mail on the
-domain. The landing page only needs web DNS records.
+domain. The site only needs web DNS records.
 
 ### Verify the domain
 
@@ -131,32 +147,31 @@ so a link from `django.email` to `relays.to` crosses domains and IPs.
 
 ## Backlink notes
 
-The page links to `https://relays.to` in the guide, calls to action, and footer.
-The links are normal editorial links. Do not add `rel="nofollow"` or
+The pages link to `https://relays.to` from guide text, relay resource boxes, and
+the footer. The links are normal editorial links. Do not add `rel="nofollow"` or
 `rel="sponsored"` if the links should count for search rankings. Keep the
-content useful and specific to Django email so the page earns its place.
-
-## Editing the page
-
-The page is static HTML, so you can edit `index.html` directly.
-
-Keep these details in sync when you change the content:
-
-- The canonical URL, Open Graph URL, and Twitter image use `https://django.email/`.
-- `CNAME` contains `django.email`.
-- The stats bar lists the number of packages and code examples. Update it if
-  you add or remove packages or code blocks.
-- The package table and package cards include versions and GitHub star counts.
-  The current snapshot is December 2026.
-- The hero and call-to-action code blocks repeat the relay SMTP configuration.
-  Update both if relay's host or port requirements change.
+content useful and specific to Django email so the pages earn their place.
 
 ## Local checks
 
-Open the page in a browser and verify:
+Open the pages in a browser and verify:
 
-- Light and dark themes switch correctly.
+- Light and dark themes switch correctly on all four pages.
+- The `Open in` menu opens ChatGPT, Claude, and Cursor with a prompt that points to the canonical page URL.
 - Code blocks copy to the clipboard.
-- Table of contents links jump to the right sections.
+- Table of contents links jump to the right sections on sending, receiving, and packages.
+- Package tables show latest PyPI versions and GitHub star counts, with exact counts in the tooltip.
+- Reloading the package page after the first load reuses the 6-hour `localStorage` cache.
 - Tables scroll horizontally on a narrow screen.
 - `404.html` renders at `/404.html`.
+
+## License
+
+Original content in this repository, including article text, layout, styles,
+and original images, is licensed under the Creative Commons
+Attribution-NoDerivatives 4.0 International License (CC BY-ND 4.0). See
+`LICENSE` for the full legal code and
+https://creativecommons.org/licenses/by-nd/4.0/ for the license summary.
+
+Third-party fonts remain under the SIL Open Font License 1.1 as listed in
+`THIRD_PARTY_NOTICES.md`.

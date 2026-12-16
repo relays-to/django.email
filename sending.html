@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send Email with Django: Settings, Templates, and Testing</title>
+  <meta name="description" content="Configure Django email settings, send plain text and HTML email, queue messages, test the outbox, and improve transactional deliverability.">
+  <meta name="author" content="django.email">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#fbfdfb">
+  <link rel="canonical" href="https://django.email/sending.html">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="django.email">
+  <meta property="og:url" content="https://django.email/sending.html">
+  <meta property="og:title" content="Send Email with Django: Settings, Templates, and Testing">
+  <meta property="og:description" content="Configure Django email settings, send plain text and HTML email, queue messages, test the outbox, and improve transactional deliverability.">
+  <meta property="og:image" content="https://django.email/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="django.email: a guide to email in Django">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Send Email with Django: Settings, Templates, and Testing">
+  <meta name="twitter:description" content="Configure Django email settings, send plain text and HTML email, queue messages, test the outbox, and improve transactional deliverability.">
+  <meta name="twitter:image" content="https://django.email/assets/img/og.png">
+  <meta name="twitter:image:alt" content="django.email: a guide to email in Django">
+  <link rel="preload" href="assets/fonts/fira-sans/fira-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fira-code/fira-code-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://relays.to/#organization",
+      "@type": "Organization",
+      "name": "relay",
+      "url": "https://relays.to",
+      "sameAs": [
+        "https://github.com/relays-to"
+      ]
+    },
+    {
+      "@id": "https://django.email/#website",
+      "@type": "WebSite",
+      "name": "django.email",
+      "url": "https://django.email/",
+      "description": "A practical guide to sending and receiving email with Django.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://relays.to/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://django.email/sending.html#article",
+      "headline": "Send Email with Django",
+      "description": "Configure Django email settings, compose transactional messages, move sending off the request path, and improve deliverability.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://relays.to/#organization"
+      },
+      "publisher": {
+        "@id": "https://relays.to/#organization"
+      },
+      "mainEntityOfPage": "https://django.email/sending.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://django.email/sending.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "django.email",
+          "item": "https://django.email/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Send email with Django",
+          "item": "https://django.email/sending.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+  (() => {
+    try {
+      const stored = localStorage.getItem("django-email-theme");
+      const dark = stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      if (dark) document.documentElement.classList.add("dark");
+    } catch {}
+  })();
+</script>
+  <script src="assets/js/site.js?v=3" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress-bar" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="django.email home">
+      <img src="assets/img/favicon.svg" alt="" width="28" height="28">
+      <span>django.email</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Overview</a>
+      <a href="sending.html" class="is-active" aria-current="page">Send email</a>
+      <a href="receiving.html">Receive email</a>
+      <a href="packages.html">Packages</a>
+    </nav>
+    <div class="topbar-actions">
+      <div class="ai-menu" data-ai-menu>
+        <button class="ai-menu-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="ai-menu-panel">
+          <svg class="ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.1a2 2 0 0 1-1.2 1.2L3.8 11.2l5.1 1.9a2 2 0 0 1 1.2 1.2L12 19.4l1.9-5.1a2 2 0 0 1 1.2-1.2l5.1-1.9-5.1-1.9a2 2 0 0 1-1.2-1.2L12 3Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></svg>
+          <span>Open in</span>
+          <svg class="ai-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ai-menu-panel" id="ai-menu-panel" role="menu" hidden>
+          <a class="ai-menu-item" role="menuitem" data-ai-link="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+            <span class="ai-menu-title">Open in ChatGPT</span>
+            <span class="ai-menu-desc">Ask questions about this page</span>
+          </a>
+          <a class="ai-menu-item" role="menuitem" data-ai-link="claude" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">
+            <span class="ai-menu-title">Open in Claude</span>
+            <span class="ai-menu-desc">Ask questions about this page</span>
+          </a>
+          <a class="ai-menu-item" role="menuitem" data-ai-link="cursor" href="https://cursor.com/link/prompt" target="_blank" rel="noopener noreferrer">
+            <span class="ai-menu-title">Open in Cursor</span>
+            <span class="ai-menu-desc">Ask questions about this page</span>
+          </a>
+        </div>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <header class="page-header">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Send email</span>
+      </nav>
+      <p class="kicker">Sending guide</p>
+      <h1>Send email with Django</h1>
+      <p class="page-lead">Set up Django's mailers for an ESP, send transactional email that people actually receive, and keep slow work out of your request cycle.</p>
+      <p class="page-meta">Updated December 2026</p>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <div class="wrap docs-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul class="toc-list">
+          <li><a href="#quick-start" data-toc-link>Quick start</a></li>
+          <li><a href="#configure" data-toc-link>Django email settings</a></li>
+          <li><a href="#messages" data-toc-link>Send messages</a></li>
+          <li><a href="#templates" data-toc-link>Templates and HTML</a></li>
+          <li><a href="#queues" data-toc-link>Queues and scheduling</a></li>
+          <li><a href="#testing" data-toc-link>Test email</a></li>
+          <li><a href="#deliverability" data-toc-link>Deliverability</a></li>
+          <li><a href="#troubleshooting" data-toc-link>Troubleshooting</a></li>
+          <li><a href="#packages" data-toc-link>Packages for sending</a></li>
+        </ul>
+        <div class="toc-aside">
+          <p><strong>Need a sender domain?</strong> You need an ESP that handles sender domains and SMTP. This guide uses <a href="https://relays.to">relay</a> because setup is easy and it <a href="https://relays.to/open-source/">supports open source</a>.</p>
+          <a href="https://relays.to/organizations/start">Try relay free</a>
+        </div>
+      </aside>
+
+      <article class="article">
+        <details class="toc-mobile">
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#quick-start">Quick start</a></li>
+            <li><a href="#configure">Django email settings</a></li>
+            <li><a href="#messages">Send messages</a></li>
+            <li><a href="#templates">Templates and HTML</a></li>
+            <li><a href="#queues">Queues and scheduling</a></li>
+            <li><a href="#testing">Test email</a></li>
+            <li><a href="#deliverability">Deliverability</a></li>
+            <li><a href="#troubleshooting">Troubleshooting</a></li>
+            <li><a href="#packages">Packages for sending</a></li>
+          </ol>
+        </details>
+
+        <p class="lede">Django can send an email in four lines. Getting that email delivered takes more, because Django needs an ESP or SMTP server for the last step. This guide shows a working setup using relay as the example ESP, then covers the details that matter in production.</p>
+        <p>relay is the easiest option to start with here, and it gives back to open-source projects through its <a href="https://relays.to/open-source/">open-source pledge</a>.</p>
+
+        <section id="quick-start" aria-labelledby="quick-start-title">
+          <span class="section-kicker">01</span>
+          <h2 id="quick-start-title">Quick start</h2>
+          <p>You need an ESP or SMTP server to accept your mail and authenticate your domain. The setup below uses relay. Before the first send, you need three things:</p>
+          <ol class="content-list">
+            <li><strong>A relay organization.</strong> Sign in with GitHub. relay creates a personal organization.</li>
+            <li><strong>An SMTP credential.</strong> Open <strong>Credentials</strong> in the dashboard and create one. Copy the key before you close the dialog.</li>
+            <li><strong>A sender domain.</strong> Every organization gets a managed domain such as <code>acme.open.relays.to</code>. It is verified and DKIM-signed at signup. To send from your own domain, add and verify it first.</li>
+          </ol>
+          <p>Put this in <code>settings.py</code>. The username is your organization slug. The password is the credential key.</p>
+          <div class="code-block"><div class="code-head"><span class="code-label"><span class="code-file">settings.py</span><span class="code-lang">Python</span></span><button class="copy-btn" type="button" aria-label="Copy code to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code class="language-python"><span class="tok-c1"># settings.py</span>
+<span class="tok-kn">import</span><span class="tok-w"> </span><span class="tok-nn">os</span>
+
+<span class="tok-n">MAILERS</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
+    <span class="tok-s2">"default"</span><span class="tok-p">:</span> <span class="tok-p">{</span>
+        <span class="tok-s2">"BACKEND"</span><span class="tok-p">:</span> <span class="tok-s2">"django.core.mail.backends.smtp.EmailBackend"</span><span class="tok-p">,</span>
+        <span class="tok-s2">"OPTIONS"</span><span class="tok-p">:</span> <span class="tok-p">{</span>
+            <span class="tok-s2">"host"</span><span class="tok-p">:</span> <span class="tok-s2">"smtp.relays.to"</span><span class="tok-p">,</span>
+            <span class="tok-s2">"port"</span><span class="tok-p">:</span> <span class="tok-mi">465</span><span class="tok-p">,</span>        <span class="tok-c1"># 465 uses implicit TLS</span>
+            <span class="tok-s2">"use_ssl"</span><span class="tok-p">:</span> <span class="tok-kc">True</span><span class="tok-p">,</span>    <span class="tok-c1"># use use_tls=True instead for port 587</span>
+            <span class="tok-s2">"username"</span><span class="tok-p">:</span> <span class="tok-s2">"acme"</span><span class="tok-p">,</span>  <span class="tok-c1"># your relay organization slug</span>
+            <span class="tok-s2">"password"</span><span class="tok-p">:</span> <span class="tok-n">os</span><span class="tok-o">.</span><span class="tok-n">environ</span><span class="tok-p">[</span><span class="tok-s2">"RELAY_SMTP_PASSWORD"</span><span class="tok-p">],</span>
+            <span class="tok-s2">"timeout"</span><span class="tok-p">:</span> <span class="tok-mi">10</span><span class="tok-p">,</span>
+        <span class="tok-p">},</span>
+    <span class="tok-p">},</span>
+<span class="tok-p">}</span>
+
+<span class="tok-n">DEFAULT_FROM_EMAIL</span> <span class="tok-o">=</span> <span class="tok-s2">"billing@acme.open.relays.to"</span></code></pre></div>
+          <p>If your environment blocks port 465, use port 587 with <code>"use_tls": True</code> and remove <code>"use_ssl"</code>. Do not enable both. Then send a test message through Django:</p>
+          <pre class="command-block"><code>python manage.py sendtestemail --using=default you@example.com</code></pre>
+          <p>When the message arrives, open the headers and check the authentication results. SPF, DKIM, and DMARC should pass. The message log in your ESP's dashboard shows the delivery path and every transmission.</p>
+        </section>
+
+        <section id="configure" aria-labelledby="configure-title">
+          <span class="section-kicker">02</span>
+          <h2 id="configure-title">Configure Django email settings</h2>
+          <p>Django 6.1 groups mailer backends under aliases in the <a href="https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-MAILERS"><code>MAILERS</code></a> setting. When you call a send function without <code>using</code>, Django picks <code>"default"</code>. Backend options go under <code>OPTIONS</code>.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Relay SMTP options">
+            <table>
+              <caption class="sr-only">Relay SMTP options</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Option</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>host</code></td><td><code>smtp.relays.to</code></td><td>Required. Uses port 465 with implicit TLS or 587 with STARTTLS.</td></tr>
+                <tr><td><code>port</code></td><td><code>465</code> or <code>587</code></td><td>If omitted, Django picks 465 for SSL, 587 for TLS, and 25 otherwise.</td></tr>
+                <tr><td><code>use_ssl</code></td><td><code>True</code></td><td>Implicit TLS from the first byte. Use with port 465.</td></tr>
+                <tr><td><code>use_tls</code></td><td><code>True</code></td><td>STARTTLS before authentication. Use with port 587 instead of <code>use_ssl</code>.</td></tr>
+                <tr><td><code>username</code></td><td>Organization slug</td><td>Shown in the relay dashboard, for example <code>acme</code>.</td></tr>
+                <tr><td><code>password</code></td><td>Credential key</td><td>Read it from an environment variable. Never commit it.</td></tr>
+                <tr><td><code>timeout</code></td><td>Seconds</td><td>Bounds blocking network calls. The default is no timeout.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Set <a href="https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-DEFAULT_FROM_EMAIL"><code>DEFAULT_FROM_EMAIL</code></a> to an address on a verified sender domain. It is used whenever <code>from_email</code> is <code>None</code>. Keep <a href="https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-SERVER_EMAIL"><code>SERVER_EMAIL</code></a> for error mail sent to <a href="https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-ADMINS"><code>ADMINS</code></a> and <a href="https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-MANAGERS"><code>MANAGERS</code></a>.</p>
+          <div class="callout">
+            <p class="callout-title">Avoid <code>fail_silently</code></p>
+            <p>Django 6.1 deprecates <code>fail_silently</code> on send functions and backends. See <a href="https://docs.djangoproject.com/en/stable/howto/mailers-migration/#migrating-to-mailers-fail-silently">the migration guide</a> for replacements. It hides authentication mistakes, wrong hosts, and sender-domain errors. Catch errors you understand. Let configuration mistakes fail loudly.</p>
+          </div>
+          <p>Django 6.1 adds two system checks for mailers. <code>mail.E001</code> blocks a development backend in the <code>"default"</code> mailer during deployment checks. <code>mail.W001</code> warns when <code>MAILERS</code> is defined without a <code>"default"</code> entry.</p>
+
+          <h3>Run transactional and bulk mail through separate mailers</h3>
+          <p>Use different credentials for receipts and newsletters so a campaign mistake cannot damage password reset delivery. The two aliases below both point at relay. One uses implicit TLS and the other uses STARTTLS.</p>
+          <div class="code-block"><div class="code-head"><span class="code-label"><span class="code-file">settings.py</span><span class="code-lang">Python</span></span><button class="copy-btn" type="button" aria-label="Copy code to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code class="language-python"><span class="tok-c1"># settings.py</span>
+<span class="tok-kn">import</span><span class="tok-w"> </span><span class="tok-nn">os</span>
+
+<span class="tok-n">MAILERS</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
+    <span class="tok-s2">"default"</span><span class="tok-p">:</span> <span class="tok-p">{</span>
+        <span class="tok-s2">"BACKEND"</span><span class="tok-p">:</span> <span class="tok-s2">"django.core.mail.backends.smtp.EmailBackend"</span><span class="tok-p">,</span>
+        <span class="tok-s2">"OPTIONS"</span><span class="tok-p">:</span> <span class="tok-p">{</span>
+            <span class="tok-s2">"host"</span><span class="tok-p">:</span> <span class="tok-s2">"smtp.relays.to"</span><span class="tok-p">,</span>
+            <span class="tok-s2">"port"</span><span class="tok-p">:</span> <span class="tok-mi">465</span><span class="tok-p">,</span>
+            <span class="tok-s2">"use_ssl"</span><span class="tok-p">:</span> <span class="tok-kc">True</span><span class="tok-p">,</span>
+            <span class="tok-s2">"username"</span><span class="tok-p">:</span> <span class="tok-s2">"acme"</span><span class="tok-p">,</span>
+            <span class="tok-s2">"password"</span><span class="tok-p">:</span> <span class="tok-n">os</span><span class="tok-o">.</span><span class="tok-n">environ</span><span class="tok-p">[</span><span class="tok-s2">"RELAY_SMTP_PASSWORD"</span><span class="tok-p">],</span>
+            <span class="tok-s2">"timeout"</span><span class="tok-p">:</span> <span class="tok-mi">10</span><span class="tok-p">,</span>
+        <span class="tok-p">},</span>
+    <span class="tok-p">},</span>
+    <span class="tok-s2">"bulk"</span><span class="tok-p">:</span> <span class="tok-p">{</span>
+        <span class="tok-s2">"BACKEND"</span><span class="tok-p">:</span> <span class="tok-s2">"django.core.mail.backends.smtp.EmailBackend"</span><span class="tok-p">,</span>
+        <span class="tok-s2">"OPTIONS"</span><span class="tok-p">:</span> <span class="tok-p">{</span>
+            <span class="tok-s2">"host"</span><span class="tok-p">:</span> <span class="tok-s2">"smtp.relays.to"</span><span class="tok-p">,</span>
+            <span class="tok-s2">"port"</span><span class="tok-p">:</span> <span class="tok-mi">587</span><span class="tok-p">,</span>
+            <span class="tok-s2">"use_tls"</span><span class="tok-p">:</span> <span class="tok-kc">True</span><span class="tok-p">,</span>
+            <span class="tok-s2">"username"</span><span class="tok-p">:</span> <span class="tok-s2">"acme"</span><span class="tok-p">,</span>
+            <span class="tok-s2">"password"</span><span class="tok-p">:</span> <span class="tok-n">os</span><span class="tok-o">.</span><span class="tok-n">environ</span><span class="tok-p">[</span><span class="tok-s2">"RELAY_BULK_SMTP_PASSWORD"</span><span class="tok-p">],</span>
+            <span class="tok-s2">"timeout"</span><span class="tok-p">:</span> <span class="tok-mi">10</span><span class="tok-p">,</span>
+        <span class="tok-p">},</span>
+    <span class="tok-p">},</span>
+<span class="tok-p">}</span></code></pre></div>
+          <p>Select an alias with <code>using</code>:</p>
+          <pre class="command-block"><code>send_mail("Weekly digest", text, None, ["kim@example.net"], using="bulk")</code></pre>
+          <p>If you omit <code>using</code>, Django uses <code>"default"</code>. The same argument works on <a href="https://docs.djangoproject.com/en/stable/topics/email/#django.core.mail.send_mass_mail"><code>send_mass_mail()</code></a>, <a href="https://docs.djangoproject.com/en/stable/topics/email/#django.core.mail.mail_admins"><code>mail_admins()</code></a>, <a href="https://docs.djangoproject.com/en/stable/topics/email/#django.core.mail.mail_managers"><code>mail_managers()</code></a>, and <a href="https://docs.djangoproject.com/en/stable/topics/email/#django.core.mail.EmailMessage.send"><code>EmailMessage.send()</code></a>.</p>
+
+          <h3>Coming from Django 6.0 or earlier</h3>
+          <p>The old settings move into <code>MAILERS</code> without changing their meaning. Here is the mapping from <a href="https://docs.djangoproject.com/en/stable/howto/mailers-migration/">Django's migration guide</a>.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Django email settings migration">
+            <table>
+              <caption class="sr-only">Django email settings migration</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Old setting</th>
+                  <th scope="col">New location</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>EMAIL_BACKEND</code></td><td><code>MAILERS["default"]["BACKEND"]</code></td></tr>
+                <tr><td><code>EMAIL_HOST</code></td><td><code>OPTIONS["host"]</code></td></tr>
+                <tr><td><code>EMAIL_PORT</code></td><td><code>OPTIONS["port"]</code></td></tr>
+                <tr><td><code>EMAIL_HOST_USER</code></td><td><code>OPTIONS["username"]</code></td></tr>
+                <tr><td><code>EMAIL_HOST_PASSWORD</code></td><td><code>OPTIONS["password"]</code></td></tr>
+                <tr><td><code>EMAIL_USE_TLS</code></td><td><code>OPTIONS["use_tls"]</code></td></tr>
+                <tr><td><code>EMAIL_USE_SSL</code></td><td><code>OPTIONS["use_ssl"]</code></td></tr>
+                <tr><td><code>EMAIL_TIMEOUT</code></td><td><code>OPTIONS["timeout"]</code></td></tr>
+                <tr><td><code>EMAIL_FILE_PATH</code></td><td><code>OPTIONS["file_path"]</code> with the file backend</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><a href="https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-DEFAULT_FROM_EMAIL"><code>DEFAULT_FROM_EMAIL</code></a>, <a href="https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-SERVER_EMAIL"><code>SERVER_EMAIL</code></a>, and <a href="https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-EMAIL_SUBJECT_PREFIX"><code>EMAIL_SUBJECT_PREFIX</code></a> remain top-level settings. Check third-party packages before switching: code that reads <a href="https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-EMAIL_BACKEND"><code>settings.EMAIL_BACKEND</code></a> or calls <a href="https://docs.djangoproject.com/en/stable/topics/email/#django.core.mail.get_connection"><code>get_connection("path.to.Backend")</code></a> fails once <code>MAILERS</code> is defined. The <a href="packages.html">package guide</a> lists which packages are ready.</p>
+        </section>
+
+        <section id="messages" aria-labelledby="messages-title">
+          <span class="section-kicker">03</span>
+          <h2 id="messages-title">Send messages</h2>
+          <p>Start with <a href="https://docs.djangoproject.com/en/stable/topics/email/#django.core.mail.send_mail"><code>send_mail()</code></a> for plain notifications and smoke tests. It accepts keyword arguments and returns <code>1</code> when the backend accepts the message. An empty recipient list returns <code>0</code> without raising.</p>
+          <div class="code-block"><div class="code-head"><span class="code-label"><span class="code-file">myapp/notifications.py</span><span class="code-lang">Python</span></span><button class="copy-btn" type="button" aria-label="Copy code to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code class="language-python"><span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">django.core.mail</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">send_mail</span>
+
+<span class="tok-n">sent</span> <span class="tok-o">=</span> <span class="tok-n">send_mail</span><span class="tok-p">(</span>
+    <span class="tok-n">subject</span><span class="tok-o">=</span><span class="tok-s2">"Invoice 42"</span><span class="tok-p">,</span>
+    <span class="tok-n">message</span><span class="tok-o">=</span><span class="tok-s2">"Your invoice is ready."</span><span class="tok-p">,</span>
+    <span class="tok-n">from_email</span><span class="tok-o">=</span><span class="tok-kc">None</span><span class="tok-p">,</span>  <span class="tok-c1"># uses DEFAULT_FROM_EMAIL</span>
+    <span class="tok-n">recipient_list</span><span class="tok-o">=</span><span class="tok-p">[</span><span class="tok-s2">"kim@example.net"</span><span class="tok-p">],</span>
+    <span class="tok-n">using</span><span class="tok-o">=</span><span class="tok-s2">"default"</span><span class="tok-p">,</span>
+<span class="tok-p">)</span></code></pre></div>
+          <p>Most transactional mail needs more than four strings. <a href="https://docs.djangoproject.com/en/stable/topics/email/#django.core.mail.EmailMessage"><code>EmailMessage</code></a> adds cc, bcc, reply-to, custom headers, and attachments.</p>
+          <div class="code-block"><div class="code-head"><span class="code-label"><span class="code-file">myapp/emails.py</span><span class="code-lang">Python</span></span><button class="copy-btn" type="button" aria-label="Copy code to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code class="language-python"><span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">email.headerregistry</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">Address</span>
+
+<span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">django.core.mail</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">EmailMessage</span>
+
+<span class="tok-n">pdf_bytes</span> <span class="tok-o">=</span> <span class="tok-n">build_invoice_pdf</span><span class="tok-p">(</span><span class="tok-n">invoice</span><span class="tok-p">)</span>
+<span class="tok-n">recipient</span> <span class="tok-o">=</span> <span class="tok-n">Address</span><span class="tok-p">(</span><span class="tok-n">display_name</span><span class="tok-o">=</span><span class="tok-s2">"Kim"</span><span class="tok-p">,</span> <span class="tok-n">addr_spec</span><span class="tok-o">=</span><span class="tok-s2">"kim@example.net"</span><span class="tok-p">)</span>
+
+<span class="tok-n">message</span> <span class="tok-o">=</span> <span class="tok-n">EmailMessage</span><span class="tok-p">(</span>
+    <span class="tok-n">subject</span><span class="tok-o">=</span><span class="tok-s2">"Invoice 42"</span><span class="tok-p">,</span>
+    <span class="tok-n">body</span><span class="tok-o">=</span><span class="tok-s2">"Your invoice is attached."</span><span class="tok-p">,</span>
+    <span class="tok-n">from_email</span><span class="tok-o">=</span><span class="tok-kc">None</span><span class="tok-p">,</span>  <span class="tok-c1"># uses DEFAULT_FROM_EMAIL</span>
+    <span class="tok-n">to</span><span class="tok-o">=</span><span class="tok-p">[</span><span class="tok-n">recipient</span><span class="tok-p">],</span>
+    <span class="tok-n">cc</span><span class="tok-o">=</span><span class="tok-p">[</span><span class="tok-s2">"finance@acme.com"</span><span class="tok-p">],</span>
+    <span class="tok-n">reply_to</span><span class="tok-o">=</span><span class="tok-p">[</span><span class="tok-s2">"support@acme.com"</span><span class="tok-p">],</span>
+    <span class="tok-n">headers</span><span class="tok-o">=</span><span class="tok-p">{</span><span class="tok-s2">"X-Entity-Ref-ID"</span><span class="tok-p">:</span> <span class="tok-s2">"invoice-42"</span><span class="tok-p">},</span>
+<span class="tok-p">)</span>
+<span class="tok-n">message</span><span class="tok-o">.</span><span class="tok-n">attach</span><span class="tok-p">(</span><span class="tok-s2">"invoice-42.pdf"</span><span class="tok-p">,</span> <span class="tok-n">pdf_bytes</span><span class="tok-p">,</span> <span class="tok-s2">"application/pdf"</span><span class="tok-p">)</span>
+<span class="tok-n">message</span><span class="tok-o">.</span><span class="tok-n">send</span><span class="tok-p">()</span></code></pre></div>
+          <p>Build addresses with <a href="https://docs.python.org/3/library/email.headerregistry.html#email.headerregistry.Address"><code>Address</code></a> instead of f-strings. Never interpolate user input into a header string. <code>email.headerregistry.Address</code> handles display names and international addresses safely.</p>
+          <p>Django rejects CRLF characters in headers with <code>ValueError</code> since 6.0, which blocks header injection from untrusted values. For attachments, <code>attach(filename, content, mimetype)</code> takes bytes, <code>attach_file(path)</code> reads from disk, and <a href="https://docs.python.org/3/library/email.message.html#email.message.MIMEPart"><code>email.message.MIMEPart</code></a> handles inline images or custom part headers.</p>
+          <p>Use a stable header such as <code>X-Entity-Ref-ID</code> to match webhook or message log records to your database row. Add <code>List-Unsubscribe</code> to newsletters and marketing mail. Keep it off password resets and invoices.</p>
+          <p>For a batch, reuse one SMTP connection. <code>send_mail()</code> opens a connection for each call. <code>send_messages()</code> sends a list of messages over one connection, and the <a href="https://docs.djangoproject.com/en/stable/topics/email/#email-backend-api">email backend context manager</a> closes it even after an exception.</p>
+          <div class="code-block"><div class="code-head"><span class="code-label"><span class="code-file">myapp/emails.py</span><span class="code-lang">Python</span></span><button class="copy-btn" type="button" aria-label="Copy code to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code class="language-python"><span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">django.core</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">mail</span>
+<span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">django.core.mail</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">EmailMessage</span>
+
+
+<span class="tok-k">def</span><span class="tok-w"> </span><span class="tok-nf">build_invoice_email</span><span class="tok-p">(</span><span class="tok-n">invoice</span><span class="tok-p">):</span>
+    <span class="tok-n">message</span> <span class="tok-o">=</span> <span class="tok-n">EmailMessage</span><span class="tok-p">(</span>
+        <span class="tok-n">subject</span><span class="tok-o">=</span><span class="tok-sa">f</span><span class="tok-s2">"Invoice </span><span class="tok-si">{</span><span class="tok-n">invoice</span><span class="tok-o">.</span><span class="tok-n">number</span><span class="tok-si">}</span><span class="tok-s2">"</span><span class="tok-p">,</span>
+        <span class="tok-n">body</span><span class="tok-o">=</span><span class="tok-s2">"Your invoice is ready."</span><span class="tok-p">,</span>
+        <span class="tok-n">from_email</span><span class="tok-o">=</span><span class="tok-kc">None</span><span class="tok-p">,</span>  <span class="tok-c1"># uses DEFAULT_FROM_EMAIL</span>
+        <span class="tok-n">to</span><span class="tok-o">=</span><span class="tok-p">[</span><span class="tok-n">invoice</span><span class="tok-o">.</span><span class="tok-n">customer_email</span><span class="tok-p">],</span>
+    <span class="tok-p">)</span>
+    <span class="tok-n">message</span><span class="tok-o">.</span><span class="tok-n">attach_file</span><span class="tok-p">(</span><span class="tok-n">invoice</span><span class="tok-o">.</span><span class="tok-n">pdf_path</span><span class="tok-p">)</span>
+    <span class="tok-k">return</span> <span class="tok-n">message</span>
+
+
+<span class="tok-n">messages</span> <span class="tok-o">=</span> <span class="tok-p">[</span><span class="tok-n">build_invoice_email</span><span class="tok-p">(</span><span class="tok-n">invoice</span><span class="tok-p">)</span> <span class="tok-k">for</span> <span class="tok-n">invoice</span> <span class="tok-ow">in</span> <span class="tok-n">invoices</span><span class="tok-p">]</span>
+
+<span class="tok-k">with</span> <span class="tok-n">mail</span><span class="tok-o">.</span><span class="tok-n">mailers</span><span class="tok-p">[</span><span class="tok-s2">"default"</span><span class="tok-p">]</span> <span class="tok-k">as</span> <span class="tok-n">backend</span><span class="tok-p">:</span>
+    <span class="tok-n">sent</span> <span class="tok-o">=</span> <span class="tok-n">backend</span><span class="tok-o">.</span><span class="tok-n">send_messages</span><span class="tok-p">(</span><span class="tok-n">messages</span><span class="tok-p">)</span></code></pre></div>
+          <p><code>send_mass_mail()</code> also reuses one connection, but it only accepts subject, message, sender, and recipient tuples. Use <code>send_messages()</code> when you need HTML alternatives, attachments, or per-recipient headers.</p>
+        </section>
+
+        <section id="templates" aria-labelledby="templates-title">
+          <span class="section-kicker">04</span>
+          <h2 id="templates-title">Templates and HTML email</h2>
+          <p>Send a plain-text body and an HTML body from Django templates, using <a href="https://docs.djangoproject.com/en/stable/topics/email/#django.core.mail.EmailMultiAlternatives"><code>EmailMultiAlternatives</code></a>. Keep the text version readable on its own. Some clients show it as the preview, and screen readers use it too.</p>
+          <div class="code-block"><div class="code-head"><span class="code-label"><span class="code-file">myapp/emails.py</span><span class="code-lang">Python</span></span><button class="copy-btn" type="button" aria-label="Copy code to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code class="language-python"><span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">django.core.mail</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">EmailMultiAlternatives</span>
+<span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">django.template.loader</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">render_to_string</span>
+
+
+<span class="tok-k">def</span><span class="tok-w"> </span><span class="tok-nf">send_invoice_email</span><span class="tok-p">(</span><span class="tok-o">*</span><span class="tok-p">,</span> <span class="tok-n">number</span><span class="tok-p">,</span> <span class="tok-n">recipient</span><span class="tok-p">):</span>
+    <span class="tok-n">context</span> <span class="tok-o">=</span> <span class="tok-p">{</span><span class="tok-s2">"number"</span><span class="tok-p">:</span> <span class="tok-n">number</span><span class="tok-p">}</span>
+    <span class="tok-n">subject</span> <span class="tok-o">=</span> <span class="tok-n">render_to_string</span><span class="tok-p">(</span><span class="tok-s2">"emails/invoice_subject.txt"</span><span class="tok-p">,</span> <span class="tok-n">context</span><span class="tok-p">)</span><span class="tok-o">.</span><span class="tok-n">strip</span><span class="tok-p">()</span>
+    <span class="tok-n">text_body</span> <span class="tok-o">=</span> <span class="tok-n">render_to_string</span><span class="tok-p">(</span><span class="tok-s2">"emails/invoice.txt"</span><span class="tok-p">,</span> <span class="tok-n">context</span><span class="tok-p">)</span>
+    <span class="tok-n">html_body</span> <span class="tok-o">=</span> <span class="tok-n">render_to_string</span><span class="tok-p">(</span><span class="tok-s2">"emails/invoice.html"</span><span class="tok-p">,</span> <span class="tok-n">context</span><span class="tok-p">)</span>
+
+    <span class="tok-n">message</span> <span class="tok-o">=</span> <span class="tok-n">EmailMultiAlternatives</span><span class="tok-p">(</span>
+        <span class="tok-n">subject</span><span class="tok-o">=</span><span class="tok-n">subject</span><span class="tok-p">,</span>
+        <span class="tok-n">body</span><span class="tok-o">=</span><span class="tok-n">text_body</span><span class="tok-p">,</span>
+        <span class="tok-n">from_email</span><span class="tok-o">=</span><span class="tok-kc">None</span><span class="tok-p">,</span>  <span class="tok-c1"># uses DEFAULT_FROM_EMAIL</span>
+        <span class="tok-n">to</span><span class="tok-o">=</span><span class="tok-p">[</span><span class="tok-n">recipient</span><span class="tok-p">],</span>
+    <span class="tok-p">)</span>
+    <span class="tok-n">message</span><span class="tok-o">.</span><span class="tok-n">attach_alternative</span><span class="tok-p">(</span><span class="tok-n">html_body</span><span class="tok-p">,</span> <span class="tok-s2">"text/html"</span><span class="tok-p">)</span>
+    <span class="tok-k">return</span> <span class="tok-n">message</span><span class="tok-o">.</span><span class="tok-n">send</span><span class="tok-p">()</span></code></pre></div>
+          <p>Call <code>.strip()</code> on the rendered subject. A template file usually ends with a newline, and a newline in a subject header triggers Django's CRLF protection.</p>
+          <p>Keep HTML email simple: inline CSS, absolute links, meaningful alt text, and a text version that makes sense on its own. Outlook on Windows still uses the Word rendering engine, and Gmail strips parts of the document head in some contexts. Test in real clients before a campaign.</p>
+
+          <h3>django-letter: one template, HTML and plain text</h3>
+          <p><a href="https://github.com/codingjoe/django-letter" rel="noopener">django-letter</a> renders one Django template to HTML, inlines the CSS, and derives a plain-text body from the same markup. It adds preview pages at <code>/emails/</code> while <code>DEBUG</code> is on, plus template tags for Outlook-safe buttons and tables. The preview pages are handy while you are designing the markup. The class sends through the default mailer, which is the example relay mailer in this guide.</p>
+          <div class="code-block"><div class="code-head"><span class="code-label"><span class="code-file">myapp/emails.py</span><span class="code-lang">Python</span></span><button class="copy-btn" type="button" aria-label="Copy code to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code class="language-python"><span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">django_letter</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">TemplateEmail</span>
+
+
+<span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">OrderShippedEmail</span><span class="tok-p">(</span><span class="tok-n">TemplateEmail</span><span class="tok-p">):</span>
+    <span class="tok-n">template_name</span> <span class="tok-o">=</span> <span class="tok-s2">"emails/order_shipped.html"</span>
+    <span class="tok-n">subject</span> <span class="tok-o">=</span> <span class="tok-s2">"Order </span><span class="tok-si">%(number)s</span><span class="tok-s2"> has shipped"</span>
+    <span class="tok-n">preheader</span> <span class="tok-o">=</span> <span class="tok-s2">"Track your parcel with the link inside."</span>
+
+    <span class="tok-k">def</span><span class="tok-w"> </span><span class="tok-fm">__init__</span><span class="tok-p">(</span><span class="tok-bp">self</span><span class="tok-p">,</span> <span class="tok-n">order</span><span class="tok-p">,</span> <span class="tok-o">**</span><span class="tok-n">kwargs</span><span class="tok-p">):</span>
+        <span class="tok-bp">self</span><span class="tok-o">.</span><span class="tok-n">order</span> <span class="tok-o">=</span> <span class="tok-n">order</span>
+        <span class="tok-nb">super</span><span class="tok-p">()</span><span class="tok-o">.</span><span class="tok-fm">__init__</span><span class="tok-p">(</span><span class="tok-o">**</span><span class="tok-n">kwargs</span><span class="tok-p">)</span>
+
+    <span class="tok-k">def</span><span class="tok-w"> </span><span class="tok-nf">get_context_data</span><span class="tok-p">(</span><span class="tok-bp">self</span><span class="tok-p">):</span>
+        <span class="tok-k">return</span> <span class="tok-p">{</span><span class="tok-s2">"order"</span><span class="tok-p">:</span> <span class="tok-bp">self</span><span class="tok-o">.</span><span class="tok-n">order</span><span class="tok-p">,</span> <span class="tok-s2">"number"</span><span class="tok-p">:</span> <span class="tok-bp">self</span><span class="tok-o">.</span><span class="tok-n">order</span><span class="tok-o">.</span><span class="tok-n">number</span><span class="tok-p">}</span>
+
+
+<span class="tok-n">OrderShippedEmail</span><span class="tok-p">(</span>
+    <span class="tok-n">order</span><span class="tok-p">,</span>
+    <span class="tok-n">to</span><span class="tok-o">=</span><span class="tok-p">[</span><span class="tok-s2">"kim@example.net"</span><span class="tok-p">],</span>
+    <span class="tok-n">language</span><span class="tok-o">=</span><span class="tok-s2">"en"</span><span class="tok-p">,</span>
+<span class="tok-p">)</span><span class="tok-o">.</span><span class="tok-n">send</span><span class="tok-p">()</span></code></pre></div>
+          <div class="code-block"><div class="code-head"><span class="code-label"><span class="code-file">emails/order_shipped.html</span><span class="code-lang">Django template</span></span><button class="copy-btn" type="button" aria-label="Copy code to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code class="language-django"><span class="tok-cp">{%</span> <span class="tok-k">extends</span> <span class="tok-s2">"django_letter/base.html"</span> <span class="tok-cp">%}</span>
+<span class="tok-cp">{%</span> <span class="tok-k">load</span> <span class="tok-nv">django_letter</span> <span class="tok-cp">%}</span>
+
+<span class="tok-cp">{%</span> <span class="tok-k">block</span> <span class="tok-nv">content</span> <span class="tok-cp">%}</span>
+<span class="tok-x">  &lt;h1&gt;Order </span><span class="tok-cp">{{</span> <span class="tok-nv">number</span> <span class="tok-cp">}}</span><span class="tok-x"> has shipped&lt;/h1&gt;</span>
+<span class="tok-x">  &lt;p&gt;Hello, your parcel is on its way.&lt;/p&gt;</span>
+<span class="tok-x">  </span><span class="tok-cp">{%</span> <span class="tok-k">button</span> <span class="tok-nv">href</span><span class="tok-o">=</span><span class="tok-nv">order.tracking_url</span> <span class="tok-nv">value</span><span class="tok-o">=</span><span class="tok-s2">"Track parcel"</span> <span class="tok-nv">primary</span><span class="tok-o">=</span><span class="tok-kp">True</span> <span class="tok-cp">%}</span>
+<span class="tok-cp">{%</span> <span class="tok-k">endblock</span> <span class="tok-nv">content</span> <span class="tok-cp">%}</span></code></pre></div>
+          <p>It also supports attachments and inline static images through <code>cid</code> references. relay's founder maintains the package.</p>
+
+          <h3>django-mjml: responsive layout with MJML</h3>
+          <p>If you prefer MJML markup, <a href="https://github.com/liminspace/django-mjml" rel="noopener">django-mjml</a> compiles MJML inside Django templates. You get responsive columns and Outlook-safe tables without hand-writing nested table markup. It needs the Node.js <code>mjml</code> binary on the server or an HTTP rendering service. Pair it with a plain-text template and the example mailer configured above.</p>
+        </section>
+
+        <section id="queues" aria-labelledby="queues-title">
+          <span class="section-kicker">05</span>
+          <h2 id="queues-title">Queues, tasks, and scheduling</h2>
+          <p>Calling SMTP inside a request ties your response time to another server. A slow connection can delay a signup, and a timeout can turn a saved order into an error page. Queue the send after the database transaction commits.</p>
+          <div class="code-block"><div class="code-head"><span class="code-label"><span class="code-file">myapp/services.py</span><span class="code-lang">Python</span></span><button class="copy-btn" type="button" aria-label="Copy code to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code class="language-python"><span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">django.db</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">transaction</span>
+
+<span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">myapp.tasks</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">deliver_invoice_email</span>
+
+
+<span class="tok-k">def</span><span class="tok-w"> </span><span class="tok-nf">create_invoice</span><span class="tok-p">(</span><span class="tok-n">order</span><span class="tok-p">):</span>
+    <span class="tok-n">invoice</span> <span class="tok-o">=</span> <span class="tok-n">Invoice</span><span class="tok-o">.</span><span class="tok-n">objects</span><span class="tok-o">.</span><span class="tok-n">create</span><span class="tok-p">(</span><span class="tok-n">order</span><span class="tok-o">=</span><span class="tok-n">order</span><span class="tok-p">)</span>
+    <span class="tok-n">transaction</span><span class="tok-o">.</span><span class="tok-n">on_commit</span><span class="tok-p">(</span>
+        <span class="tok-k">lambda</span><span class="tok-p">:</span> <span class="tok-n">deliver_invoice_email</span><span class="tok-o">.</span><span class="tok-n">delay</span><span class="tok-p">(</span><span class="tok-n">invoice</span><span class="tok-o">.</span><span class="tok-n">pk</span><span class="tok-p">)</span>
+    <span class="tok-p">)</span>
+    <span class="tok-k">return</span> <span class="tok-n">invoice</span></code></pre></div>
+          <p><a href="https://docs.djangoproject.com/en/stable/topics/db/transactions/#performing-actions-after-commit"><code>transaction.on_commit()</code></a> runs only when the transaction commits. If the surrounding code rolls back, no email is queued. Use any task queue your project already runs, such as Celery, RQ, Dramatiq, Huey, or threadmill.</p>
+
+          <h3>django-post_office: a database queue with an admin</h3>
+          <p>If you do not have a task queue, <a href="https://github.com/ui/django-post_office" rel="noopener">django-post_office</a> stores queued email in your database. It supports scheduling, HTML and multilingual templates, attachments, priorities, and logs. Your app queues through <code>post_office.EmailBackend</code>, and post_office delivers through the <code>relay</code> mailer.</p>
+          <div class="code-block"><div class="code-head"><span class="code-label"><span class="code-file">settings.py</span><span class="code-lang">Python</span></span><button class="copy-btn" type="button" aria-label="Copy code to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code class="language-python"><span class="tok-c1"># settings.py</span>
+<span class="tok-kn">import</span><span class="tok-w"> </span><span class="tok-nn">os</span>
+
+<span class="tok-n">MAILERS</span> <span class="tok-o">=</span> <span class="tok-p">{</span>
+    <span class="tok-s2">"default"</span><span class="tok-p">:</span> <span class="tok-p">{</span>
+        <span class="tok-s2">"BACKEND"</span><span class="tok-p">:</span> <span class="tok-s2">"post_office.EmailBackend"</span><span class="tok-p">,</span>
+    <span class="tok-p">},</span>
+    <span class="tok-s2">"relay"</span><span class="tok-p">:</span> <span class="tok-p">{</span>
+        <span class="tok-s2">"BACKEND"</span><span class="tok-p">:</span> <span class="tok-s2">"django.core.mail.backends.smtp.EmailBackend"</span><span class="tok-p">,</span>
+        <span class="tok-s2">"OPTIONS"</span><span class="tok-p">:</span> <span class="tok-p">{</span>
+            <span class="tok-s2">"host"</span><span class="tok-p">:</span> <span class="tok-s2">"smtp.relays.to"</span><span class="tok-p">,</span>
+            <span class="tok-s2">"port"</span><span class="tok-p">:</span> <span class="tok-mi">465</span><span class="tok-p">,</span>
+            <span class="tok-s2">"use_ssl"</span><span class="tok-p">:</span> <span class="tok-kc">True</span><span class="tok-p">,</span>
+            <span class="tok-s2">"username"</span><span class="tok-p">:</span> <span class="tok-s2">"acme"</span><span class="tok-p">,</span>
+            <span class="tok-s2">"password"</span><span class="tok-p">:</span> <span class="tok-n">os</span><span class="tok-o">.</span><span class="tok-n">environ</span><span class="tok-p">[</span><span class="tok-s2">"RELAY_SMTP_PASSWORD"</span><span class="tok-p">],</span>
+            <span class="tok-s2">"timeout"</span><span class="tok-p">:</span> <span class="tok-mi">10</span><span class="tok-p">,</span>
+        <span class="tok-p">},</span>
+    <span class="tok-p">},</span>
+<span class="tok-p">}</span>
+
+<span class="tok-n">POST_OFFICE</span> <span class="tok-o">=</span> <span class="tok-p">{</span><span class="tok-s2">"DEFAULT_MAILER"</span><span class="tok-p">:</span> <span class="tok-s2">"relay"</span><span class="tok-p">}</span></code></pre></div>
+          <div class="code-block"><div class="code-head"><span class="code-label"><span class="code-file">myapp/tasks.py</span><span class="code-lang">Python</span></span><button class="copy-btn" type="button" aria-label="Copy code to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code class="language-python"><span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">post_office</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">mail</span>
+
+<span class="tok-c1"># Queues the email in the database. A worker sends it later.</span>
+<span class="tok-n">mail</span><span class="tok-o">.</span><span class="tok-n">send</span><span class="tok-p">(</span>
+    <span class="tok-p">[</span><span class="tok-s2">"kim@example.net"</span><span class="tok-p">],</span>
+    <span class="tok-s2">"billing@acme.open.relays.to"</span><span class="tok-p">,</span>
+    <span class="tok-n">subject</span><span class="tok-o">=</span><span class="tok-s2">"Invoice 42"</span><span class="tok-p">,</span>
+    <span class="tok-n">message</span><span class="tok-o">=</span><span class="tok-s2">"Your invoice is ready."</span><span class="tok-p">,</span>
+<span class="tok-p">)</span>
+
+<span class="tok-c1"># Use priority="now" to send through relay immediately.</span>
+<span class="tok-n">mail</span><span class="tok-o">.</span><span class="tok-n">send</span><span class="tok-p">(</span>
+    <span class="tok-p">[</span><span class="tok-s2">"kim@example.net"</span><span class="tok-p">],</span>
+    <span class="tok-s2">"billing@acme.open.relays.to"</span><span class="tok-p">,</span>
+    <span class="tok-n">subject</span><span class="tok-o">=</span><span class="tok-s2">"Password reset"</span><span class="tok-p">,</span>
+    <span class="tok-n">message</span><span class="tok-o">=</span><span class="tok-s2">"Use the link to choose a new password."</span><span class="tok-p">,</span>
+    <span class="tok-n">priority</span><span class="tok-o">=</span><span class="tok-s2">"now"</span><span class="tok-p">,</span>
+<span class="tok-p">)</span></code></pre></div>
+          <p>Run <code>python manage.py send_queued_mail</code> from cron, a worker, or your task queue. Use <code>priority="now"</code> for mail that must go out immediately, such as a password reset. Otherwise post_office stores the message and your worker delivers it through relay.</p>
+
+          <h3>Schedule email with an ESP</h3>
+          <p>For a one-off delayed send, relay accepts an <code>X-Send-After</code> header with an RFC 5322 date or an ISO 8601 timestamp. The time must be within the next seven days. relay removes the header before delivery, and a time in the past sends immediately.</p>
+          <div class="code-block"><div class="code-head"><span class="code-label"><span class="code-file">myapp/emails.py</span><span class="code-lang">Python</span></span><button class="copy-btn" type="button" aria-label="Copy code to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code class="language-python"><span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">django.core.mail</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">EmailMessage</span>
+
+<span class="tok-n">message</span> <span class="tok-o">=</span> <span class="tok-n">EmailMessage</span><span class="tok-p">(</span>
+    <span class="tok-n">subject</span><span class="tok-o">=</span><span class="tok-s2">"Invoice reminder"</span><span class="tok-p">,</span>
+    <span class="tok-n">body</span><span class="tok-o">=</span><span class="tok-s2">"Your invoice is due tomorrow."</span><span class="tok-p">,</span>
+    <span class="tok-n">from_email</span><span class="tok-o">=</span><span class="tok-kc">None</span><span class="tok-p">,</span>  <span class="tok-c1"># uses DEFAULT_FROM_EMAIL</span>
+    <span class="tok-n">to</span><span class="tok-o">=</span><span class="tok-p">[</span><span class="tok-s2">"kim@example.net"</span><span class="tok-p">],</span>
+    <span class="tok-n">headers</span><span class="tok-o">=</span><span class="tok-p">{</span><span class="tok-s2">"X-Send-After"</span><span class="tok-p">:</span> <span class="tok-s2">"2026-12-20T09:00:00+01:00"</span><span class="tok-p">},</span>
+<span class="tok-p">)</span>
+<span class="tok-n">message</span><span class="tok-o">.</span><span class="tok-n">send</span><span class="tok-p">()</span></code></pre></div>
+          <p>After relay accepts the message, you cannot change the time or cancel it. If the spam scan holds the message, the chosen time is kept. When the hold is released, delivery happens at or after that time.</p>
+
+          <h3>Retries and idempotency</h3>
+          <p>Set an SMTP timeout. Ten seconds is a sensible start. Without one, a worker can block indefinitely. Retry network errors and <code>4xx</code> replies, which may succeed later. Do not retry a <code>5xx</code> authentication or sender-domain error.</p>
+          <p>Make sends idempotent. A worker can run the same task twice after a crash, so store a unique email key or check a sent log before calling the backend. relay also stores every accepted message and retries temporary delivery failures after 2, 4, 8, 16, and 32 minutes. The sixth failed attempt ends the message.</p>
+        </section>
+
+        <section id="testing" aria-labelledby="testing-title">
+          <span class="section-kicker">06</span>
+          <h2 id="testing-title">Test Django email without sending real mail</h2>
+          <p>Django's test runner swaps every configured mailer alias to the in-memory backend. Nothing leaves the test process. Assert against <a href="https://docs.djangoproject.com/en/stable/topics/testing/tools/#email-services"><code>django.core.mail.outbox</code></a> and check <code>sent_using</code> to confirm which alias handled the message.</p>
+          <div class="code-block"><div class="code-head"><span class="code-label"><span class="code-file">myapp/tests.py</span><span class="code-lang">Python</span></span><button class="copy-btn" type="button" aria-label="Copy code to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code class="language-python"><span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">django.core</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">mail</span>
+<span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">django.test</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">TestCase</span>
+
+<span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">myapp.emails</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">send_invoice_email</span>
+
+
+<span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">InvoiceEmailTests</span><span class="tok-p">(</span><span class="tok-n">TestCase</span><span class="tok-p">):</span>
+    <span class="tok-k">def</span><span class="tok-w"> </span><span class="tok-nf">test_invoice_email_uses_default_mailer</span><span class="tok-p">(</span><span class="tok-bp">self</span><span class="tok-p">):</span>
+        <span class="tok-n">send_invoice_email</span><span class="tok-p">(</span><span class="tok-n">number</span><span class="tok-o">=</span><span class="tok-mi">42</span><span class="tok-p">,</span> <span class="tok-n">recipient</span><span class="tok-o">=</span><span class="tok-s2">"kim@example.net"</span><span class="tok-p">)</span>
+
+        <span class="tok-bp">self</span><span class="tok-o">.</span><span class="tok-n">assertEqual</span><span class="tok-p">(</span><span class="tok-nb">len</span><span class="tok-p">(</span><span class="tok-n">mail</span><span class="tok-o">.</span><span class="tok-n">outbox</span><span class="tok-p">),</span> <span class="tok-mi">1</span><span class="tok-p">)</span>
+        <span class="tok-n">message</span> <span class="tok-o">=</span> <span class="tok-n">mail</span><span class="tok-o">.</span><span class="tok-n">outbox</span><span class="tok-p">[</span><span class="tok-mi">0</span><span class="tok-p">]</span>
+        <span class="tok-bp">self</span><span class="tok-o">.</span><span class="tok-n">assertEqual</span><span class="tok-p">(</span><span class="tok-n">message</span><span class="tok-o">.</span><span class="tok-n">to</span><span class="tok-p">,</span> <span class="tok-p">[</span><span class="tok-s2">"kim@example.net"</span><span class="tok-p">])</span>
+        <span class="tok-bp">self</span><span class="tok-o">.</span><span class="tok-n">assertEqual</span><span class="tok-p">(</span><span class="tok-n">message</span><span class="tok-o">.</span><span class="tok-n">subject</span><span class="tok-p">,</span> <span class="tok-s2">"Invoice 42"</span><span class="tok-p">)</span>
+        <span class="tok-bp">self</span><span class="tok-o">.</span><span class="tok-n">assertEqual</span><span class="tok-p">(</span><span class="tok-n">message</span><span class="tok-o">.</span><span class="tok-n">sent_using</span><span class="tok-p">,</span> <span class="tok-s2">"default"</span><span class="tok-p">)</span>
+        <span class="tok-bp">self</span><span class="tok-o">.</span><span class="tok-n">assertEqual</span><span class="tok-p">(</span><span class="tok-n">message</span><span class="tok-o">.</span><span class="tok-n">alternatives</span><span class="tok-p">[</span><span class="tok-mi">0</span><span class="tok-p">]</span><span class="tok-o">.</span><span class="tok-n">mimetype</span><span class="tok-p">,</span> <span class="tok-s2">"text/html"</span><span class="tok-p">)</span></code></pre></div>
+          <p>When code sends from <code>transaction.on_commit()</code>, the callback does not run inside a normal <code>TestCase</code> transaction. Use <a href="https://docs.djangoproject.com/en/stable/topics/testing/tools/#django.test.TestCase.captureOnCommitCallbacks"><code>captureOnCommitCallbacks(execute=True)</code></a> to execute the callbacks and capture them.</p>
+          <div class="code-block"><div class="code-head"><span class="code-label"><span class="code-file">myapp/tests.py</span><span class="code-lang">Python</span></span><button class="copy-btn" type="button" aria-label="Copy code to clipboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="copy-label">Copy</span></button></div><pre tabindex="0"><code class="language-python"><span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">django.core</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">mail</span>
+<span class="tok-kn">from</span><span class="tok-w"> </span><span class="tok-nn">django.test</span><span class="tok-w"> </span><span class="tok-kn">import</span> <span class="tok-n">TestCase</span>
+
+
+<span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">CheckoutTests</span><span class="tok-p">(</span><span class="tok-n">TestCase</span><span class="tok-p">):</span>
+    <span class="tok-c1"># self.order is created in setUpTestData().</span>
+    <span class="tok-k">def</span><span class="tok-w"> </span><span class="tok-nf">test_checkout_sends_invoice_email_after_commit</span><span class="tok-p">(</span><span class="tok-bp">self</span><span class="tok-p">):</span>
+        <span class="tok-k">with</span> <span class="tok-bp">self</span><span class="tok-o">.</span><span class="tok-n">captureOnCommitCallbacks</span><span class="tok-p">(</span><span class="tok-n">execute</span><span class="tok-o">=</span><span class="tok-kc">True</span><span class="tok-p">):</span>
+            <span class="tok-n">response</span> <span class="tok-o">=</span> <span class="tok-bp">self</span><span class="tok-o">.</span><span class="tok-n">client</span><span class="tok-o">.</span><span class="tok-n">post</span><span class="tok-p">(</span>
+                <span class="tok-s2">"/checkout/"</span><span class="tok-p">,</span>
+                <span class="tok-p">{</span><span class="tok-s2">"order"</span><span class="tok-p">:</span> <span class="tok-bp">self</span><span class="tok-o">.</span><span class="tok-n">order</span><span class="tok-o">.</span><span class="tok-n">pk</span><span class="tok-p">},</span>
+            <span class="tok-p">)</span>
+
+        <span class="tok-bp">self</span><span class="tok-o">.</span><span class="tok-n">assertEqual</span><span class="tok-p">(</span><span class="tok-n">response</span><span class="tok-o">.</span><span class="tok-n">status_code</span><span class="tok-p">,</span> <span class="tok-mi">302</span><span class="tok-p">)</span>
+        <span class="tok-bp">self</span><span class="tok-o">.</span><span class="tok-n">assertEqual</span><span class="tok-p">(</span><span class="tok-nb">len</span><span class="tok-p">(</span><span class="tok-n">mail</span><span class="tok-o">.</span><span class="tok-n">outbox</span><span class="tok-p">),</span> <span class="tok-mi">1</span><span class="tok-p">)</span></code></pre></div>
+          <p>For an end-to-end check against relay, create a sandbox credential in the dashboard and use it in a separate mailer or environment. relay stores and scans every message sent with a sandbox credential and never transmits it. The message gets the <code>sandboxed</code> status in the message log.</p>
+          <p>You can also run a local SMTP server for integration tests with <code>python -m aiosmtpd -n -l localhost:8025</code> after installing <code>aiosmtpd</code>, then point a test mailer at that host and port. Keep <code>python manage.py sendtestemail --using=default you@example.com</code> for manual checks against your production mailer configuration.</p>
+        </section>
+
+        <section id="deliverability" aria-labelledby="deliverability-title">
+          <span class="section-kicker">07</span>
+          <h2 id="deliverability-title">Django email deliverability</h2>
+          <p>Django hands the message to a backend. What happens next depends on your domain, your sending reputation, and your content. If <a href="https://relays.to/know-how/spf/">SPF</a>, <a href="https://relays.to/know-how/dkim/">DKIM</a>, and <a href="https://relays.to/know-how/dmarc/">DMARC</a> are missing, even a correct <code>EmailMessage</code> will struggle.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Email authentication records">
+            <table>
+              <caption class="sr-only">Email authentication records</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Record</th>
+                  <th scope="col">Why it matters</th>
+                  <th scope="col">Where it goes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><a class="record-name" href="https://relays.to/know-how/spf/">SPF</a></td><td>Lists the servers allowed to send mail for your domain. Receivers compare the sending IP with this list.</td><td>TXT at the domain root. Keep one record and stay within 10 DNS lookups.</td></tr>
+                <tr><td><a class="record-name" href="https://relays.to/know-how/dkim/">DKIM</a></td><td>Signs headers and body with a domain key so receivers can verify the message came from your domain.</td><td>A TXT or CNAME record at <code>&lt;selector&gt;._domainkey.yourdomain</code>.</td></tr>
+                <tr><td><a class="record-name" href="https://relays.to/know-how/dmarc/">DMARC</a></td><td>Tells receivers what to do when SPF or DKIM fails and where to send aggregate reports. It requires alignment with the <code>From</code> domain.</td><td>TXT at <code>_dmarc.yourdomain</code>. Start with <code>p=none</code>, review reports, then move to <code>p=quarantine</code> and <code>p=reject</code>.</td></tr>
+                <tr><td><a class="record-name" href="https://relays.to/know-how/mta-sts/">MTA-STS</a></td><td>Publishes a policy that tells senders to use TLS when delivering mail to your domain.</td><td>CNAME records for <code>_mta-sts</code> and <code>mta-sts</code>. relay serves the policy in enforce mode.</td></tr>
+                <tr><td><a class="record-name" href="https://relays.to/know-how/tls-rpt/">TLS-RPT</a></td><td>Asks receiving servers to send reports about TLS failures.</td><td>A CNAME at <code>_smtp._tls.yourdomain</code>. relay collects and parses the reports.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>With relay's managed sender domain, relay serves the DNS records for you. For a custom domain, add it in the dashboard, delegate a sender subdomain such as <code>mail.relay.acme.com</code> with two NS records, and publish the SPF, DKIM, DMARC, MTA-STS, and TLS-RPT records shown on the domain page. relay checks custom domains about once an hour and emails the organization when a check changes.</p>
+          <p>Mailbox providers watch bounce and complaint rates. relay suppresses hard bounces automatically. A suppressed recipient still gets a <code>250</code> reply during SMTP submission, so your app does not retry, and the message gets the <code>suppressed</code> status. Temporary failures stay <code>pending</code> while relay retries.</p>
+          <p>For newsletters, use double opt-in, keep consent records, and add one-click unsubscribe headers:</p>
+          <pre class="command-block"><code>headers={
+    "List-Unsubscribe": "&lt;https://acme.com/unsubscribe/abc&gt;",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+}</code></pre>
+          <p>The unsubscribe link should work without a login and complete quickly. Keep transactional mail such as receipts separate from marketing mail so complaint rates from one stream do not block the other.</p>
+          <p>Keep the <code>From</code> address consistent. Clean your list and never buy addresses. Send real text instead of image-only messages. Avoid URL shorteners, and warm up new domains slowly. relay's dashboard combines domain checks, DMARC and TLS reports, blocklist checks, and sender reputation monitoring. You can run a free check at <a href="https://relays.to/domain-check/">relays.to/domain-check</a>.</p>
+        </section>
+
+        <section id="troubleshooting" aria-labelledby="troubleshooting-title">
+          <span class="section-kicker">08</span>
+          <h2 id="troubleshooting-title">Troubleshoot Django SMTP errors</h2>
+          <p>relay runs checks inside the SMTP transaction. The reply tells you what failed and what to fix.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Relay SMTP replies">
+            <table>
+              <caption class="sr-only">Relay SMTP reply codes and fixes</caption>
+              <thead>
+                <tr>
+                  <th scope="col">SMTP reply</th>
+                  <th scope="col">Meaning</th>
+                  <th scope="col">Fix</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>235</code></td><td>Authentication succeeded.</td><td>Send the message.</td></tr>
+                <tr><td><code>250</code></td><td>relay accepted the message.</td><td>Check the message log for delivery status. Acceptance is not delivery.</td></tr>
+                <tr><td><code>530</code></td><td>Authentication is required, or the connection is not encrypted.</td><td>Use STARTTLS on 587 or implicit TLS on 465 before AUTH.</td></tr>
+                <tr><td><code>535</code></td><td>Authentication failed.</td><td>Check the organization slug and credential key. Create a new key if you lost it.</td></tr>
+                <tr><td><code>550 Sender domain not registered</code></td><td>The <code>From</code> domain does not belong to your organization.</td><td>Use the managed domain or add and verify the sender domain.</td></tr>
+                <tr><td><code>550 Recipient not allowed without active billing</code></td><td>Billing is inactive and the recipient is not an organization member.</td><td>Activate billing or send to an organization member for testing.</td></tr>
+                <tr><td><code>550 Account suspended due to sender reputation</code></td><td>relay suspended the organization for sender reputation.</td><td>Contact relay support.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>When a message is accepted, follow its status in the relay message log: <code>pending</code>, <code>sent</code>, <code>bounced</code>, <code>soft_bounced</code>, <code>failed</code>, <code>held</code>, <code>suppressed</code>, or <code>sandboxed</code>. If a spam scan holds a message, open it and choose <strong>Release and send</strong>. A malware hold cannot be released.</p>
+        </section>
+
+        <section id="packages" aria-labelledby="packages-title">
+          <span class="section-kicker">09</span>
+          <h2 id="packages-title">Packages for sending</h2>
+          <p>Most projects need zero or one package. Start with Django's built-in email API and add a package only for a specific job. Links go to the detailed package notes.</p>
+          <ul class="content-list">
+            <li><a href="packages.html#django-post_office">django-post_office</a> for a database queue, scheduling, and an admin record of sent mail. Works with <code>MAILERS</code> and relay.</li>
+            <li><a href="packages.html#django-letter">django-letter</a> for one-template HTML email with inlined CSS, plain text, and previews. Works with <code>MAILERS</code>.</li>
+            <li><a href="packages.html#django-mjml">django-mjml</a> for responsive MJML layouts compiled to HTML email.</li>
+            <li><a href="packages.html#django-pony-express">django-pony-express</a> for class-based emails and test helpers. Works with <code>MAILERS</code>.</li>
+            <li><a href="packages.html#django-templated-email">django-templated-email</a> for older projects that already use its template helpers. Check for deprecation warnings before adopting it.</li>
+            <li><a href="packages.html#anymail">Anymail</a> and <a href="packages.html#django-ses">django-ses</a> when you need a provider API backend instead of SMTP. The examples in this guide stay on relay SMTP.</li>
+          </ul>
+          <p><a href="packages.html">See all 20 packages with compatibility notes</a>.</p>
+        </section>
+
+        <aside class="sponsor-note" aria-label="relay resources">
+          <p class="cta-title">Need a verified sender domain?</p>
+          <p>relay gives every organization a managed sender domain, an SMTP endpoint, delivery logs, retries, and sandbox credentials. The first 1,000 emails each month are free, then €0.69 per 1,000.</p>
+          <div class="sponsor-actions">
+            <a class="button button-primary" href="https://relays.to/organizations/start">Get early access</a>
+            <a class="button button-secondary" href="https://relays.to/docs/sending/">Read relay sending docs</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-about">
+      <a class="brand footer-brand" href="/" aria-label="django.email home">
+        <img src="assets/img/favicon.svg" alt="" width="24" height="24">
+        <span>django.email</span>
+      </a>
+      <p>A guide to sending and receiving email with Django.</p>
+    </div>
+    <div>
+      <p class="footer-title">Guide</p>
+      <ul class="footer-list">
+        <li><a href="/">Overview</a></li>
+        <li><a href="sending.html">Send email</a></li>
+        <li><a href="receiving.html">Receive email</a></li>
+        <li><a href="packages.html">Django email packages</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">Django docs</p>
+      <ul class="footer-list">
+        <li><a href="https://docs.djangoproject.com/en/stable/topics/email/">Sending email</a></li>
+        <li><a href="https://docs.djangoproject.com/en/stable/howto/mailers-migration/">Migrating to mailers</a></li>
+        <li><a href="https://docs.djangoproject.com/en/stable/topics/email/#email-backend-api">Email backend API</a></li>
+        <li><a href="https://djangopackages.org/grids/g/email/">Django Packages: Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 codingjoe.dev · <a href="https://codingjoe.dev/">Impressum</a> · <a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="license">CC BY-ND 4.0</a></p>
+    <p>Django is a registered trademark of the Django Software Foundation. This site is not affiliated with or endorsed by the Django Software Foundation.</p>
+  </div>
+</footer>
+</body>
+</html>

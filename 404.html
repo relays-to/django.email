@@ -5,48 +5,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found | django.email</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#fbfdfb">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/basecoat.min.css">
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <script src="/assets/js/site.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=5">
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem("django-email-theme");
+        const dark = stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.classList.add("dark");
+      } catch {}
+    })();
+  </script>
+  <script src="/assets/js/site.js?v=3" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand-lockup" href="/" aria-label="django.email home">
-        <img src="/assets/img/favicon.svg" alt="" width="31" height="31">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/" aria-label="django.email home">
+        <img src="/assets/img/favicon.svg" alt="" width="28" height="28">
         <span>django.email</span>
       </a>
-      <div class="header-actions">
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/sending.html">Send email</a>
+        <a href="/receiving.html">Receive email</a>
+        <a href="/packages.html">Packages</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="ai-menu" data-ai-menu>
+          <button class="ai-menu-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="ai-menu-panel">
+            <svg class="ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.1a2 2 0 0 1-1.2 1.2L3.8 11.2l5.1 1.9a2 2 0 0 1 1.2 1.2L12 19.4l1.9-5.1a2 2 0 0 1 1.2-1.2l5.1-1.9-5.1-1.9a2 2 0 0 1-1.2-1.2L12 3Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></svg>
+            <span>Open in</span>
+            <svg class="ai-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="ai-menu-panel" id="ai-menu-panel" role="menu" hidden>
+            <a class="ai-menu-item" role="menuitem" data-ai-link="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+              <span class="ai-menu-title">Open in ChatGPT</span>
+              <span class="ai-menu-desc">Ask questions about this page</span>
+            </a>
+            <a class="ai-menu-item" role="menuitem" data-ai-link="claude" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">
+              <span class="ai-menu-title">Open in Claude</span>
+              <span class="ai-menu-desc">Ask questions about this page</span>
+            </a>
+            <a class="ai-menu-item" role="menuitem" data-ai-link="cursor" href="https://cursor.com/link/prompt" target="_blank" rel="noopener noreferrer">
+              <span class="ai-menu-title">Open in Cursor</span>
+              <span class="ai-menu-desc">Ask questions about this page</span>
+            </a>
+          </div>
+        </div>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
-        <a class="header-cta" href="https://relays.to">relay</a>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="wrap not-found">
       <div>
         <p class="not-found-code" aria-hidden="true">404</p>
-        <h1>This message bounced.</h1>
-        <p>The page you requested does not exist. The Django email guide is still right here.</p>
-        <a class="btn-hero btn-hero-primary" href="/#guide">
-          Read the guide
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
+        <h1>This message bounced</h1>
+        <p>The page you requested does not exist. The Django email guide is still here.</p>
+        <a class="button button-primary" href="/">Read the guide</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-bottom" style="border-top: 0; padding-top: 0;">
-      <p>© 2026 relay. django.email is an independent guide.</p>
-      <p class="legal">Django is a registered trademark of the Django Software Foundation. This site is not affiliated with or endorsed by the Django Software Foundation.</p>
+      <p>© 2026 codingjoe.dev · <a href="https://codingjoe.dev/">Impressum</a> · <a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="license">CC BY-ND 4.0</a></p>
+      <p>Django is a registered trademark of the Django Software Foundation. This site is not affiliated with or endorsed by the Django Software Foundation.</p>
     </div>
   </footer>
 </body>

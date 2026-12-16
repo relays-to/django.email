@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Django Email Packages Compared: 20 Libraries for Sending</title>
+  <meta name="description" content="Compare 20 Django email packages for queuing, HTML templates, newsletters, notifications, and authentication. Includes maintenance notes and live release data.">
+  <meta name="author" content="django.email">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#fbfdfb">
+  <link rel="canonical" href="https://django.email/packages.html">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="django.email">
+  <meta property="og:url" content="https://django.email/packages.html">
+  <meta property="og:title" content="Django Email Packages Compared: 20 Libraries for Sending">
+  <meta property="og:description" content="Compare 20 Django email packages for queuing, HTML templates, newsletters, notifications, and authentication. Includes maintenance notes and live release data.">
+  <meta property="og:image" content="https://django.email/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="django.email: a guide to email in Django">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Django Email Packages Compared: 20 Libraries for Sending">
+  <meta name="twitter:description" content="Compare 20 Django email packages for queuing, HTML templates, newsletters, notifications, and authentication. Includes maintenance notes and live release data.">
+  <meta name="twitter:image" content="https://django.email/assets/img/og.png">
+  <meta name="twitter:image:alt" content="django.email: a guide to email in Django">
+  <link rel="preload" href="assets/fonts/fira-sans/fira-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fira-code/fira-code-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://relays.to/#organization",
+      "@type": "Organization",
+      "name": "relay",
+      "url": "https://relays.to",
+      "sameAs": [
+        "https://github.com/relays-to"
+      ]
+    },
+    {
+      "@id": "https://django.email/#website",
+      "@type": "WebSite",
+      "name": "django.email",
+      "url": "https://django.email/",
+      "description": "A practical guide to sending and receiving email with Django.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://relays.to/#organization"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://django.email/packages.html#page",
+      "url": "https://django.email/packages.html",
+      "name": "Django Email Packages Compared: 20 Libraries for Sending",
+      "description": "Compare 20 Django email packages for queuing, HTML templates, newsletters, notifications, and authentication.",
+      "isPartOf": {
+        "@id": "https://django.email/#website"
+      },
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://relays.to/#organization"
+      },
+      "publisher": {
+        "@id": "https://relays.to/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://django.email/packages.html#packages"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://django.email/packages.html#packages",
+      "name": "Django email packages",
+      "numberOfItems": 20,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "Anymail",
+            "codeRepository": "https://github.com/anymail/django-anymail"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-ses",
+            "codeRepository": "https://github.com/django-ses/django-ses"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-post_office",
+            "codeRepository": "https://github.com/ui/django-post_office"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-newsletter",
+            "codeRepository": "https://github.com/jazzband/django-newsletter"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-mailer",
+            "codeRepository": "https://github.com/pinax/django-mailer"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-templated-email",
+            "codeRepository": "https://github.com/vintasoftware/django-templated-email"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "Django-CRM",
+            "codeRepository": "https://github.com/DjangoCRM/django-crm"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-mailbox",
+            "codeRepository": "https://github.com/coddingtonbear/django-mailbox"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-mjml",
+            "codeRepository": "https://github.com/liminspace/django-mjml"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-mailviews",
+            "codeRepository": "https://github.com/disqus/django-mailviews"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-db-mailer",
+            "codeRepository": "https://github.com/LPgenerator/django-db-mailer"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-newsfeed",
+            "codeRepository": "https://github.com/saadmk11/django-newsfeed"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-simple-email-confirmation",
+            "codeRepository": "https://github.com/mfogel/django-simple-email-confirmation"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "postmarker",
+            "codeRepository": "https://github.com/Stranger6667/postmarker"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-generic-notifications",
+            "codeRepository": "https://github.com/loopwerk/django-generic-notifications"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-mail-auth",
+            "codeRepository": "https://github.com/codingjoe/django-mail-auth"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-pony-express",
+            "codeRepository": "https://github.com/ambient-innovation/django-pony-express"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-sitemessage",
+            "codeRepository": "https://github.com/idlesign/django-sitemessage"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-email-log",
+            "codeRepository": "https://github.com/treyhunner/django-email-log"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "django-letter",
+            "codeRepository": "https://github.com/codingjoe/django-letter"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://django.email/packages.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "django.email",
+          "item": "https://django.email/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Django email packages compared",
+          "item": "https://django.email/packages.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+  (() => {
+    try {
+      const stored = localStorage.getItem("django-email-theme");
+      const dark = stored === "dark" || (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      if (dark) document.documentElement.classList.add("dark");
+    } catch {}
+  })();
+</script>
+  <script src="assets/js/site.js?v=3" defer></script>
+  <script src="assets/js/packages.js?v=2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress-bar" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="django.email home">
+      <img src="assets/img/favicon.svg" alt="" width="28" height="28">
+      <span>django.email</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/">Overview</a>
+      <a href="sending.html">Send email</a>
+      <a href="receiving.html">Receive email</a>
+      <a href="packages.html" class="is-active" aria-current="page">Packages</a>
+    </nav>
+    <div class="topbar-actions">
+      <div class="ai-menu" data-ai-menu>
+        <button class="ai-menu-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="ai-menu-panel">
+          <svg class="ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.1a2 2 0 0 1-1.2 1.2L3.8 11.2l5.1 1.9a2 2 0 0 1 1.2 1.2L12 19.4l1.9-5.1a2 2 0 0 1 1.2-1.2l5.1-1.9-5.1-1.9a2 2 0 0 1-1.2-1.2L12 3Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></svg>
+          <span>Open in</span>
+          <svg class="ai-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ai-menu-panel" id="ai-menu-panel" role="menu" hidden>
+          <a class="ai-menu-item" role="menuitem" data-ai-link="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+            <span class="ai-menu-title">Open in ChatGPT</span>
+            <span class="ai-menu-desc">Ask questions about this page</span>
+          </a>
+          <a class="ai-menu-item" role="menuitem" data-ai-link="claude" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">
+            <span class="ai-menu-title">Open in Claude</span>
+            <span class="ai-menu-desc">Ask questions about this page</span>
+          </a>
+          <a class="ai-menu-item" role="menuitem" data-ai-link="cursor" href="https://cursor.com/link/prompt" target="_blank" rel="noopener noreferrer">
+            <span class="ai-menu-title">Open in Cursor</span>
+            <span class="ai-menu-desc">Ask questions about this page</span>
+          </a>
+        </div>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <header class="page-header">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Packages</span>
+      </nav>
+      <p class="kicker">Package guide</p>
+      <h1>Django email packages compared: 20 worth knowing</h1>
+      <p class="page-lead">Most Django projects do not need a package for transactional email. The ones here are still worth knowing when you need a queue, HTML template helpers, newsletters, or mailbox polling. Each package note links to its project.</p>
+      <p class="page-meta">Checked December 2026 · 20 packages compared</p>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <div class="wrap docs-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul class="toc-list">
+          <li><a href="#how-to-choose" data-toc-link>How to choose</a></li>
+          <li><a href="#comparison" data-toc-link>Comparison table</a></li>
+          <li><a href="#delivery" data-toc-link>Delivery and queues</a></li>
+          <li><a href="#composition" data-toc-link>Templates and HTML</a></li>
+          <li><a href="#lists-inbound" data-toc-link>Lists, notifications, auth</a></li>
+          <li><a href="#decision" data-toc-link>Which one to pick</a></li>
+        </ul>
+        <div class="toc-aside">
+          <p><strong>Using an ESP?</strong> You do not need a delivery package. Django's SMTP backend connects to your provider directly. This guide uses <a href="https://relays.to">relay</a> because setup is easy and it <a href="https://relays.to/open-source/">supports open source</a>.</p>
+          <a href="sending.html#configure">See the relay setup</a>
+        </div>
+      </aside>
+
+      <article class="article">
+        <details class="toc-mobile">
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#how-to-choose">How to choose</a></li>
+            <li><a href="#comparison">Comparison table</a></li>
+            <li><a href="#delivery">Delivery and queues</a></li>
+            <li><a href="#composition">Templates and HTML</a></li>
+            <li><a href="#lists-inbound">Lists, notifications, auth</a></li>
+            <li><a href="#decision">Which one to pick</a></li>
+          </ol>
+        </details>
+
+        <p class="lede">The Django Packages email grid lists 81 packages. Many overlap, and several have not been updated in years. Most projects need either no package or one package for a single missing job.</p>
+
+        <section id="how-to-choose" aria-labelledby="choose-title">
+          <span class="section-kicker">01</span>
+          <h2 id="choose-title">How to choose</h2>
+          <p>Split the decision into two layers:</p>
+          <ul class="content-list">
+            <li><strong>Delivery.</strong> Django's built-in <a href="https://docs.djangoproject.com/en/stable/topics/email/#topic-email-smtp-backend">SMTP backend</a> works with any ESP or SMTP server. Add a provider API backend only if you need features that SMTP cannot carry, such as provider templates, batch APIs, or tracking webhooks.</li>
+            <li><strong>Composition or queueing.</strong> Add one package if you want database-backed queuing, class-based HTML email, newsletters, or mailbox import. Do not stack three packages that all wrap <a href="https://docs.djangoproject.com/en/stable/topics/email/#django.core.mail.EmailMessage"><code>EmailMessage</code></a>.</li>
+          </ul>
+          <p>Django does not deliver email by itself. You need an ESP or SMTP server. The code examples use relay because it is the easiest setup here and supports the open-source community through its <a href="https://relays.to/open-source/">open-source pledge</a>. The package notes are general, and the links point to project source repositories. Compatibility notes were checked in December 2026.</p>
+        </section>
+
+        <section id="comparison" aria-labelledby="comparison-title">
+          <span class="section-kicker">02</span>
+          <h2 id="comparison-title">Comparison table</h2>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Django email package comparison">
+            <table>
+              <caption class="sr-only">Django email package comparison</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Package</th>
+                  <th scope="col">Best for</th>
+                  <th scope="col"><a href="https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-MAILERS">MAILERS</a></th>
+                  <th scope="col">Stars</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-package="django-anymail" data-repo="anymail/django-anymail">
+                  <td><a class="package-link" href="#anymail">Anymail</a><span class="table-sub" data-release>...</span></td>
+                  <td>One email backend and webhook API for many transactional providers</td>
+                  <td><span class="badge badge-ok">Works with MAILERS</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-ses" data-repo="django-ses/django-ses">
+                  <td><a class="package-link" href="#django-ses">django-ses</a><span class="table-sub" data-release>...</span></td>
+                  <td>Amazon SES backend with API sending, events, and inbound mail</td>
+                  <td><span class="badge badge-ok">Works with MAILERS</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-post-office" data-repo="ui/django-post_office">
+                  <td><a class="package-link" href="#django-post_office">django-post_office</a><span class="table-sub" data-release>...</span></td>
+                  <td>Queued, scheduled, and tracked email with an admin and templates</td>
+                  <td><span class="badge badge-ok">Works with MAILERS</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-newsletter" data-repo="jazzband/django-newsletter">
+                  <td><a class="package-link" href="#django-newsletter">django-newsletter</a><span class="table-sub" data-release>...</span></td>
+                  <td>Mailing lists, opt-in, campaigns, templates, archives, and queue</td>
+                  <td><span class="badge badge-ok">Works with MAILERS</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-mailer" data-repo="pinax/django-mailer">
+                  <td><a class="package-link" href="#django-mailer">django-mailer</a><span class="table-sub" data-release>...</span></td>
+                  <td>Transaction-safe database queue for outgoing mail</td>
+                  <td><span class="badge badge-no">Not MAILERS ready</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-templated-email" data-repo="vintasoftware/django-templated-email">
+                  <td><a class="package-link" href="#django-templated-email">django-templated-email</a><span class="table-sub" data-release>...</span></td>
+                  <td>Template helpers for transactional email with inheritance</td>
+                  <td><span class="badge badge-warn">Deprecation warnings</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-crm-admin" data-repo="DjangoCRM/django-crm">
+                  <td><a class="package-link" href="https://github.com/DjangoCRM/django-crm" rel="noopener">Django-CRM</a><span class="table-sub" data-release>...</span></td>
+                  <td>A full CRM and email marketing product, not an app library</td>
+                  <td><span class="badge badge-neutral">Not an email backend</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-mailbox" data-repo="coddingtonbear/django-mailbox">
+                  <td><a class="package-link" href="https://github.com/coddingtonbear/django-mailbox" rel="noopener">django-mailbox</a><span class="table-sub" data-release>...</span></td>
+                  <td>Importing IMAP, POP3, and local mailboxes into Django models</td>
+                  <td><span class="badge badge-no">Unmaintained</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-mjml" data-repo="liminspace/django-mjml">
+                  <td><a class="package-link" href="#django-mjml">django-mjml</a><span class="table-sub" data-release>...</span></td>
+                  <td>Responsive HTML email written in MJML inside Django templates</td>
+                  <td><span class="badge badge-ok">Template only</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-mailviews" data-repo="disqus/django-mailviews">
+                  <td><a class="package-link" href="https://github.com/disqus/django-mailviews" rel="noopener">django-mailviews</a><span class="table-sub" data-release>...</span></td>
+                  <td>Class-based email views and previews in legacy projects</td>
+                  <td><span class="badge badge-no">Unmaintained</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-db-mailer" data-repo="LPgenerator/django-db-mailer">
+                  <td><a class="package-link" href="https://github.com/LPgenerator/django-db-mailer" rel="noopener">django-db-mailer</a><span class="table-sub" data-release>...</span></td>
+                  <td>Database-stored templates and an admin in legacy projects</td>
+                  <td><span class="badge badge-no">Unmaintained</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-newsfeed" data-repo="saadmk11/django-newsfeed">
+                  <td><a class="package-link" href="#django-newsfeed">django-newsfeed</a><span class="table-sub" data-release>...</span></td>
+                  <td>Newsletter issues, subscriptions, verification, and archives</td>
+                  <td><span class="badge badge-ok">Works with MAILERS</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-simple-email-confirmation" data-repo="mfogel/django-simple-email-confirmation">
+                  <td><a class="package-link" href="#django-simple-email-confirmation">django-simple-email-confirmation</a><span class="table-sub" data-release>...</span></td>
+                  <td>Confirming signup email addresses</td>
+                  <td><span class="badge badge-warn">Alpha, check first</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="postmarker" data-repo="Stranger6667/postmarker">
+                  <td><a class="package-link" href="#postmarker">postmarker</a><span class="table-sub" data-release>...</span></td>
+                  <td>Postmark API client with a Django backend, templates, and bulk sends</td>
+                  <td><span class="badge badge-ok">Works with MAILERS</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-generic-notifications" data-repo="loopwerk/django-generic-notifications">
+                  <td><a class="package-link" href="#django-generic-notifications">django-generic-notifications</a><span class="table-sub" data-release>...</span></td>
+                  <td>Notification preferences, digests, grouping, and delivery channels</td>
+                  <td><span class="badge badge-ok">Uses Django mail</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-mail-auth" data-repo="codingjoe/django-mail-auth">
+                  <td><a class="package-link" href="#django-mail-auth">django-mail-auth</a><span class="table-sub" data-release>...</span></td>
+                  <td>Passwordless authentication through email login links</td>
+                  <td><span class="badge badge-ok">Works with MAILERS</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-pony-express" data-repo="ambient-innovation/django-pony-express">
+                  <td><a class="package-link" href="#django-pony-express">django-pony-express</a><span class="table-sub" data-release>...</span></td>
+                  <td>Class-based emails, text-plus-HTML rendering, and test helpers</td>
+                  <td><span class="badge badge-ok">Works with MAILERS</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-sitemessage" data-repo="idlesign/django-sitemessage">
+                  <td><a class="package-link" href="https://github.com/idlesign/django-sitemessage" rel="noopener">django-sitemessage</a><span class="table-sub" data-release>...</span></td>
+                  <td>Multi-channel message framework with email as one channel</td>
+                  <td><span class="badge badge-no">Not MAILERS ready</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-email-log" data-repo="treyhunner/django-email-log">
+                  <td><a class="package-link" href="https://github.com/treyhunner/django-email-log" rel="noopener">django-email-log</a><span class="table-sub" data-release>...</span></td>
+                  <td>Email backend that logs sent messages to the database</td>
+                  <td><span class="badge badge-warn">Check before upgrade</span></td>
+                  <td data-stars>...</td>
+                </tr>
+                <tr data-package="django-letter" data-repo="codingjoe/django-letter">
+                  <td><a class="package-link" href="#django-letter">django-letter</a><span class="table-sub" data-release>...</span></td>
+                  <td>One template for HTML, inlined CSS, plain text, and previews</td>
+                  <td><span class="badge badge-ok">Works with MAILERS</span></td>
+                  <td data-stars>...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Latest release versions load from the PyPI JSON API and star counts from the GitHub REST API. Results are cached in your browser for 6 hours. Compatibility notes were checked in December 2026.</p>
+          <noscript><p class="table-note">Enable JavaScript to load the latest release versions and star counts from PyPI and GitHub.</p></noscript>
+        </section>
+
+        <section id="delivery" aria-labelledby="delivery-title">
+          <span class="section-kicker">03</span>
+          <h2 id="delivery-title">Delivery and queue packages</h2>
+          <h3 id="django-post_office"><a href="https://github.com/ui/django-post_office" rel="noopener">django-post_office</a></h3>
+          <p>The best choice when you want asynchronous sending, scheduling, database templates, attachments, priorities, and an admin record of every message. Your app queues through <code>post_office.EmailBackend</code> and sets <code>POST_OFFICE["DEFAULT_MAILER"]</code> to the real delivery mailer, such as <code>"relay"</code>. The <a href="sending.html#queues">sending guide</a> shows the full relay configuration.</p>
+
+          <h3 id="django-mailer"><a href="https://github.com/pinax/django-mailer" rel="noopener">django-mailer</a></h3>
+          <p>Stores queued messages in the database so they commit or roll back with the surrounding transaction. Its strength is transaction safety. It has historically relied on legacy <a href="https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-EMAIL_BACKEND"><code>EMAIL_BACKEND</code></a> and <a href="https://docs.djangoproject.com/en/stable/topics/email/#django.core.mail.get_connection"><code>get_connection(backend=...)</code></a> calls that Django blocks when <code>MAILERS</code> is defined, so verify compatibility before adopting it. For new projects, django-post_office is usually the simpler choice.</p>
+
+          <h3 id="anymail"><a href="https://github.com/anymail/django-anymail" rel="noopener">Anymail</a></h3>
+          <p>Maps many transactional email provider APIs to one Django backend and normalizes tracking and inbound webhooks into Django signals. Provider options go in the mailer's <code>OPTIONS</code> map when you use <code>MAILERS</code>. Use Anymail when you need provider API features. If you send through relay's SMTP endpoint, Django's built-in SMTP backend is enough.</p>
+
+          <h3 id="django-ses"><a href="https://github.com/django-ses/django-ses" rel="noopener">django-ses</a></h3>
+          <p>A direct Amazon SES backend with API sending, automatic throttling, SNS event webhooks, and SES inbound receiving. It accepts constructor options under <code>OPTIONS</code>, such as <code>aws_region_name</code> and <code>aws_region_endpoint</code>. Choose it if your infrastructure already runs on AWS and you want SES-specific features.</p>
+
+          <h3 id="postmarker"><a href="https://github.com/Stranger6667/postmarker" rel="noopener">postmarker</a></h3>
+          <p>A Postmark API client with a Django email backend, webhook wrappers, templates, suppressions, message streams, bulk sends, and a test fixture. It integrates with Django's email API and <code>MAILERS</code>. It is useful when you want the full Postmark API surface rather than plain SMTP.</p>
+        </section>
+
+        <section id="composition" aria-labelledby="composition-title">
+          <span class="section-kicker">04</span>
+          <h2 id="composition-title">Templates and HTML packages</h2>
+          <h3 id="django-letter"><a href="https://github.com/codingjoe/django-letter" rel="noopener">django-letter</a></h3>
+          <p>A focused package for HTML email. You write one Django template. django-letter renders it to HTML, inlines the CSS, and derives a plain-text body from the same markup. It adds preview pages while <code>DEBUG</code> is on, plus buttons, tables, attachments, inline static images, and an optional notifications app with unsubscribe preferences. relay's founder maintains it. The <a href="sending.html#templates">sending guide</a> has a complete relay-based example.</p>
+
+          <h3 id="django-mjml"><a href="https://github.com/liminspace/django-mjml" rel="noopener">django-mjml</a></h3>
+          <p>Compiles MJML inside Django templates with a <code>{% mjml %}</code> block. You get responsive columns and Outlook-safe tables without writing nested table markup by hand. It needs the Node.js <code>mjml</code> binary or an HTTP rendering service on the server.</p>
+
+          <h3 id="django-pony-express"><a href="https://github.com/ambient-innovation/django-pony-express/" rel="noopener">django-pony-express</a></h3>
+          <p>Class-based emails for teams that like class-based views. It handles HTML and plain-text rendering, attachments, translations, and a test helper that reads the outbox like a queryset. It uses Django's email API and <code>MAILERS</code>.</p>
+
+          <h3 id="django-templated-email"><a href="https://github.com/vintasoftware/django-templated-email" rel="noopener">django-templated-email</a></h3>
+          <p>A long-standing template helper with template inheritance, cc, bcc, attachments, and configurable template names. It has historically called the deprecated <a href="https://docs.djangoproject.com/en/stable/topics/email/#django.core.mail.get_connection"><code>get_connection()</code></a> and <a href="https://docs.djangoproject.com/en/stable/howto/mailers-migration/#migrating-to-mailers-fail-silently"><code>fail_silently</code></a> APIs, so check for deprecation warnings before adopting it. For new projects, use django-letter or a small function around <code>render_to_string()</code>. The companion package <a href="https://github.com/OmenApps/django-templated-email-md" rel="noopener">django-templated-email-md</a> adds Markdown templates and CSS inlining.</p>
+        </section>
+
+        <section id="lists-inbound" aria-labelledby="lists-title">
+          <span class="section-kicker">05</span>
+          <h2 id="lists-title">Lists, notifications, and auth</h2>
+          <h3 id="django-newsletter"><a href="https://github.com/jazzband/django-newsletter/" rel="noopener">django-newsletter</a></h3>
+          <p>A Jazzband-maintained mailing list app with an admin, double opt-in, HTML and text templates, image handling, archives, and a queue. It supports Django's <a href="https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-MAILERS"><code>MAILERS</code></a> setting through <code>NEWSLETTER_MAILER</code>, which names the mailer alias it should use. A good fit for campaigns and newsletters rather than receipts.</p>
+
+          <h3 id="django-newsfeed"><a href="https://github.com/saadmk11/django-newsfeed" rel="noopener">django-newsfeed</a></h3>
+          <p>A smaller package for newsletter issues with draft support, categories, subscriber verification, unsubscribe links, archives, and mass mailing. Pick it when you want a news and newsletter section inside a Django site. Pick django-newsletter when you need a more established list manager.</p>
+
+
+          <h3 id="django-mail-auth"><a href="https://github.com/codingjoe/django-mail-auth" rel="noopener">django-mail-auth</a></h3>
+          <p>Adds passwordless login through email links. It supports custom user models, Django admin, <a href="https://docs.wagtail.org/en/stable/">Wagtail</a>, and optional SMS.</p>
+
+          <h3 id="django-generic-notifications"><a href="https://github.com/loopwerk/django-generic-notifications" rel="noopener">django-generic-notifications</a></h3>
+          <p>Handles notification preferences, digests, grouping, and multiple delivery channels for in-app and email notifications. It uses Django's mail functions, so it benefits from your <code>MAILERS</code> setup. Check its current Django compatibility before adopting it.</p>
+
+          <h3 id="django-simple-email-confirmation"><a href="https://github.com/mfogel/django-simple-email-confirmation" rel="noopener">django-simple-email-confirmation</a></h3>
+          <p>A small helper for confirming signup email addresses. The project is marked alpha, so check its maintenance and Django compatibility before adopting it. For a new project, Django's built-in token generators and a custom confirmation view are usually a better fit.</p>
+        </section>
+
+        <section id="decision" aria-labelledby="decision-title">
+          <span class="section-kicker">06</span>
+          <h2 id="decision-title">Which one should you pick?</h2>
+          <ul class="decision-list">
+            <li><strong>Plain notifications with no extra features</strong><span>Django's built-in <code>send_mail()</code> or <code>EmailMessage</code>.</span></li>
+            <li><strong>HTML email and plain text from one template</strong><span>Built-in <code>EmailMultiAlternatives</code>, or <a href="https://github.com/codingjoe/django-letter" rel="noopener">django-letter</a> for inlined CSS and previews.</span></li>
+            <li><strong>Asynchronous sending, scheduling, and an admin log</strong><span><a href="https://github.com/ui/django-post_office" rel="noopener">django-post_office</a> with your ESP as the delivery mailer.</span></li>
+            <li><strong>Newsletters and subscriber lists</strong><span><a href="https://github.com/jazzband/django-newsletter/" rel="noopener">django-newsletter</a> for a full list manager, <a href="https://github.com/saadmk11/django-newsfeed" rel="noopener">django-newsfeed</a> for a lighter issue-based setup.</span></li>
+            <li><strong>Responsive MJML layouts</strong><span><a href="https://github.com/liminspace/django-mjml" rel="noopener">django-mjml</a> with a plain-text companion template.</span></li>
+            <li><strong>Provider-neutral API backend</strong><span><a href="https://github.com/anymail/django-anymail" rel="noopener">Anymail</a> when you need provider API features, or <a href="https://github.com/django-ses/django-ses" rel="noopener">django-ses</a> for Amazon SES specifically.</span></li>
+            <li><strong>Receiving inbound email</strong><span><a href="receiving.html">relay webhooks</a> for new inbound addresses.</span></li>
+            <li><strong>Passwordless email login</strong><span><a href="https://github.com/codingjoe/django-mail-auth" rel="noopener">django-mail-auth</a>.</span></li>
+            <li><strong>Email in a Django <a href="https://docs.wagtail.org/en/stable/">Wagtail</a> site</strong><span><a href="https://docs.wagtail.org/en/stable/reference/contrib/forms/index.html">Wagtail forms</a> and admin notifications use Django's email API, so the same <code>MAILERS</code> setup applies. <a href="https://github.com/codingjoe/django-mail-auth" rel="noopener">django-mail-auth</a> can also handle Wagtail admin login.</span></li>
+            <li><strong>No DNS, SMTP, or deliverability setup</strong><span>An ESP with a managed sender domain, SMTP endpoint, and inbound webhooks. No delivery package required.</span></li>
+          </ul>
+        </section>
+
+        <aside class="sponsor-note" aria-label="relay resources">
+          <p class="cta-title">No delivery package required</p>
+          <p>relay works with Django's built-in SMTP backend. You get a managed sender domain, delivery logs, retries, suppression, inbound webhooks, and sandbox credentials. relay also supports the open-source community through its <a href="https://relays.to/open-source/">open-source pledge</a>. The first 1,000 emails each month are free, then €0.69 per 1,000.</p>
+          <div class="sponsor-actions">
+            <a class="button button-primary" href="https://relays.to/organizations/start">Get early access</a>
+            <a class="button button-secondary" href="sending.html#configure">See the Django setup</a>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-about">
+      <a class="brand footer-brand" href="/" aria-label="django.email home">
+        <img src="assets/img/favicon.svg" alt="" width="24" height="24">
+        <span>django.email</span>
+      </a>
+      <p>A guide to sending and receiving email with Django.</p>
+    </div>
+    <div>
+      <p class="footer-title">Guide</p>
+      <ul class="footer-list">
+        <li><a href="/">Overview</a></li>
+        <li><a href="sending.html">Send email</a></li>
+        <li><a href="receiving.html">Receive email</a></li>
+        <li><a href="packages.html">Django email packages</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">Django docs</p>
+      <ul class="footer-list">
+        <li><a href="https://docs.djangoproject.com/en/stable/topics/email/">Sending email</a></li>
+        <li><a href="https://docs.djangoproject.com/en/stable/howto/mailers-migration/">Migrating to mailers</a></li>
+        <li><a href="https://docs.djangoproject.com/en/stable/topics/email/#email-backend-api">Email backend API</a></li>
+        <li><a href="https://djangopackages.org/grids/g/email/">Django Packages: Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 codingjoe.dev · <a href="https://codingjoe.dev/">Impressum</a> · <a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="license">CC BY-ND 4.0</a></p>
+    <p>Django is a registered trademark of the Django Software Foundation. This site is not affiliated with or endorsed by the Django Software Foundation.</p>
+  </div>
+</footer>
+</body>
+</html>
